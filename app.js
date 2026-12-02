@@ -394,9 +394,21 @@ async function groupForm(g){const m=$('#modal'),info=g?groupInfo[g]||{}:{};let p
     <label for="gP">Parola grupului *</label><input id="gP" required maxlength="40" value="${esc(pass)}" placeholder="o dai doar oamenilor din grup">
     <label>Poza grupului</label><label class="gpick" for="gF2"><span id="gPrev">${photo?'':'Alege o poză'}</span></label><input id="gF2" type="file" accept="image/*" class="hide">
     <p class="err2" id="gErr"></p>
-    <div class="row"><button type="button" class="btn sec" id="gC">Renunță</button><button class="btn" type="submit">Salvează</button></div></form>`;
+    <div class="row"><button type="button" class="btn sec" id="gC">Renunță</button><button class="btn" type="submit">Salvează</button></div>
+    ${g&&g!==DEFAULT_GROUP?'<button type="button" class="ghost2 dangerL" id="gDel">Șterge grupul</button>':''}</form>`;
   m.classList.remove('hide');$('#gC').onclick=()=>adminPanel('groups');
   const paint=()=>{const b=document.querySelector('.gpick');b.style.backgroundImage=photo?`url("${photo}")`:'';$('#gPrev').textContent=photo?'':'Alege o poză'};paint();
+  if($('#gDel'))$('#gDel').onclick=()=>{const m2=$('#modal');
+    m2.innerHTML=`<div class="sheet"><h2>Ștergi grupul „${esc(info.name||g)}”?</h2><p>Dispar membrii, profilurile, like-urile, comentariile și activitățile lui. Conturile oamenilor rămân. Nu se poate anula.</p>
+      <div class="row"><button class="btn sec" id="dN">Nu</button><button class="btn" id="dY">Da, șterge</button></div></div>`;
+    $('#dN').onclick=()=>groupForm(g);
+    $('#dY').onclick=async()=>{try{msg('Șterg grupul…','');closeModal();
+      const mem=(await getDocs(collection(fs,'groups',g,'members'))).docs.map(d=>d.id);
+      for(const c of ['members','profiles','acts','likes','going','comments','private'])for(const d of (await getDocs(collection(fs,'groups',g,c))).docs)await deleteDoc(d.ref);
+      for(const u of mem)try{await updateDoc(doc(fs,'users',u),{groups:arrayRemove(g)})}catch(e){}
+      if(pass)await deleteDoc(doc(fs,'joinCodes',await joinCode(pass)));
+      await deleteDoc(doc(fs,'groups',g));delete groupInfo[g];myGroups=myGroups.filter(x=>x!==g);
+      toast('Grup șters.');await enterGroup(gid===g?myGroups[0]:gid);adminPanel('groups')}catch(e){fail(e);startApp()}}};
   $('#gF2').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{photo=await resizeImg(f,900,false,.72);paint()}catch(err){$('#gErr').textContent='Nu pot citi poza.'}};
   $('#gF').onsubmit=async e=>{e.preventDefault();const name=$('#gN').value.trim(),title=$('#gT').value.trim(),np=$('#gP').value.trim();
     if(!name||!np)return;const btn=e.target.querySelector('[type=submit]');btn.disabled=true;$('#gErr').textContent='';
