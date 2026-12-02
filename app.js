@@ -5,7 +5,7 @@ import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,addDoc,collec
 
 const firebaseConfig = {
   apiKey: "AIzaSyCadq9P5O2eLpYxpWaXYP3GXzUyqUpOs98",
-  authDomain: "binebaaaaaa.firebaseapp.com",
+  authDomain: location.hostname==="la-fam.netlify.app"?"la-fam.netlify.app":"binebaaaaaa.firebaseapp.com",
   projectId: "binebaaaaaa",
   storageBucket: "binebaaaaaa.firebasestorage.app",
   messagingSenderId: "510064650496",
