@@ -61,17 +61,19 @@ function resizeImg(file,max,square,q){return new Promise((res,rej)=>{const url=U
   img.onerror=rej;img.src=url})}
 
 /* ---------- group branding (login screen + header) ---------- */
-function brand(g){const info=groupInfo[g]||{};const title=info.title||info.name||'Bine baaaa';
+const NEUTRAL={title:'Party Planner',sub:'Planuri de ieșit cu gașca ta. Intră în cont sau cu parola grupului.'};
+function brand(g){const info=g?groupInfo[g]||{}:{};const title=g?info.title||info.name||g:NEUTRAL.title;
   for(const h of document.querySelectorAll('.brandT'))h.textContent=title;
+  for(const p of document.querySelectorAll('.brandS'))p.textContent=g?'Doar pentru '+(info.name||g)+'.':NEUTRAL.sub;
   $('#appT').textContent=title;document.title=title;
-  const photo=okImg(info.photo)?info.photo:'bg.jpg';
+  const photo=g&&okImg(info.photo)?info.photo:'party.jpg';
   for(const i of document.querySelectorAll('img.hero'))i.src=photo;
   document.documentElement.style.setProperty('--hero',`url("${photo.replace(/"/g,'')}")`)}
 async function loadGroup(g){if(groupInfo[g])return groupInfo[g];
   try{const s=await getDoc(doc(fs,'groups',g));groupInfo[g]=s.exists()?s.data():{name:g}}catch(e){groupInfo[g]={name:g}}
   return groupInfo[g]}
 const hashGroup=()=>{const h=decodeURIComponent(location.hash.slice(1));return /^[a-z0-9-]{2,30}$/.test(h)?h:null};
-{const g=hashGroup()||ls.get('wb-group')||DEFAULT_GROUP;loadGroup(g).then(()=>{if(!gid)brand(g)})}
+{const g=hashGroup()||ls.get('wb-group');if(g)loadGroup(g).then(()=>{if(!gid)brand(g)});else brand(null)}
 
 /* ---------- theme ---------- */
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>';
@@ -155,7 +157,7 @@ function showJoin(){$('#joinErr').textContent='';$('#jp').value='';
   $('#joinP').textContent=joinGuest?'Scrie parola grupului și vezi tot ce plănuim, fără cont.':'Scrie parola grupului tău ca să intri.';
   $('#joinBack').classList.toggle('hide',!myGroups.length);show('join')}
 async function route(u){
-  if(!u){stopApp();guest=false;gid=null;myGroups=[];setMode(mode);brand(hashGroup()||ls.get('wb-group')||DEFAULT_GROUP);return show('gate')}
+  if(!u){stopApp();guest=false;gid=null;myGroups=[];setMode(mode);const bg=hashGroup()||ls.get('wb-group');if(bg)loadGroup(bg).then(()=>{if(!gid)brand(bg)});else brand(null);return show('gate')}
   uid=u.uid;isAdmin=u.email===ADMIN_EMAIL;
   try{
     if(isAdmin)await migrateIfNeeded();
@@ -355,7 +357,7 @@ function confirmDel(id){const a=allActs().find(x=>x.id===id);if(!a)return;const 
 /* ---------- group switcher ---------- */
 async function groupSwitcher(){const m=$('#modal');
   for(const g of myGroups)await loadGroup(g);
-  m.innerHTML=`<div class="sheet"><h2>Grupurile tale</h2><ul class="alist">${myGroups.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(groupInfo[g].photo)?groupInfo[g].photo:'bg.jpg')}')"></span><span class="nm">${esc(groupInfo[g].name||g)}${g===gid?' <small>acum aici</small>':''}</span>${g===gid?'':`<button data-go="${esc(g)}">Intră</button>`}</li>`).join('')}</ul>
+  m.innerHTML=`<div class="sheet"><h2>Grupurile tale</h2><ul class="alist">${myGroups.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(groupInfo[g].photo)?groupInfo[g].photo:'party.jpg')}')"></span><span class="nm">${esc(groupInfo[g].name||g)}${g===gid?' <small>acum aici</small>':''}</span>${g===gid?'':`<button data-go="${esc(g)}">Intră</button>`}</li>`).join('')}</ul>
     <form id="moreF" class="cf" style="margin-top:14px"><input id="moreP" type="password" placeholder="Parola altui grup" aria-label="Parola altui grup"><button type="submit">Intră</button></form>
     <p class="err2" id="moreErr"></p>
     <div class="row"><button class="btn sec" id="sC">Închide</button></div></div>`;
@@ -374,7 +376,7 @@ async function adminPanel(tab){const m=$('#modal');
       <div class="row"><button class="btn sec" id="aC">Închide</button></div></div>`;
   }else{
     let all=[];try{const s=await getDocs(collection(fs,'groups'));all=s.docs.map(d=>{groupInfo[d.id]=d.data();return{id:d.id,...d.data()}})}catch(e){fail(e)}
-    m.innerHTML=`<div class="sheet">${tabs}<h2>Grupuri (${all.length})</h2><ul class="alist">${all.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(g.photo)?g.photo:'bg.jpg')}')"></span><span class="nm">${esc(g.name||g.id)}<small>${esc(location.origin+'/#'+g.id)}</small></span><button data-cp="${esc(g.id)}">Link</button><button data-ge="${esc(g.id)}">Editează</button></li>`).join('')}</ul>
+    m.innerHTML=`<div class="sheet">${tabs}<h2>Grupuri (${all.length})</h2><ul class="alist">${all.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(g.photo)?g.photo:'party.jpg')}')"></span><span class="nm">${esc(g.name||g.id)}<small>${esc(location.origin+'/#'+g.id)}</small></span><button data-cp="${esc(g.id)}">Link</button><button data-ge="${esc(g.id)}">Editează</button></li>`).join('')}</ul>
       <div class="row"><button class="btn sec" id="aC">Închide</button><button class="btn" id="aN">+ Grup nou</button></div></div>`;
     $('#aN').onclick=()=>groupForm(null);
   }
