@@ -1,7 +1,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserPopupRedirectResolver,signInAnonymously,onAuthStateChanged,signOut,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,linkWithPopup,
   EmailAuthProvider,linkWithCredential,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithCredential} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,addDoc,collection,onSnapshot,writeBatch} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,addDoc,collection,onSnapshot,writeBatch,arrayUnion,arrayRemove} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: "AIzaSyCadq9P5O2eLpYxpWaXYP3GXzUyqUpOs98",
@@ -12,34 +12,10 @@ const firebaseConfig = {
   appId: "1:510064650496:web:7ff1e5dcce6e14b1a2ebe5"
 };
 
-const SEED=[
- ['vin','22:00',"FK ME, I'M SINGLE",'','','Primești o brățară care arată că ești single, iar dacă îți place cineva, te uiți la brățara lui. Cea mai bună pentru combinat.','https://zilesinopti.ro/?p=916491'],
- ['vin','20:20','Diurnique at LOFT – Éclipse du Soleil','LOFT','44–77 lei','Prima ediție Diurnique de noapte, până la 04:04. La miezul nopții „se stinge soarele”. Dresscode: total black + un detaliu auriu sau aramă.','https://www.livetickets.ro/bilete/diurnique-eclipse-du-soleil'],
- ['vin','20:00','Interbelic: LOVE YOU BYE','Interbelic, Calea Victoriei 17','Intrare gratuită','Petrecerea de vineri de la Interbelic.','https://www.livetickets.ro/evenimente/petrecere'],
- ['vin','23:00','Old School vs New School – Fane La Platane & Carina','B52 The Club','','Hituri vechi și noi pe același ring de dans.',''],
- ['sam','Ziua','Bucharest Street Art Festival','Cartierul 23 August','','Festival în aer liber, sâmbătă și duminică.','https://b365.ro/bucuresti-de-weekend-west-side-christmas-market-bucharest-street-art-festival-targuri-de-craciun-filme-petreceri-tururi-ghidate-si-altele-au-loc-in-oras-intre-27-si-29-noiembrie-630052/'],
- ['sam','După-amiază','Vin fiert la Târgul de Crăciun','Piața Constituției','Intrare gratuită','Încălzire înainte de ieșit.',''],
- ['sam','22:00','Glow In The Dark by Erasmus Fiesta','Nook Club','0–430 lei','Petrecere Erasmus, multă lume internațională.','https://www.livetickets.ro/evenimente/petrecere'],
- ['sam','23:00','Latino Love Story – Erasmus Party','','','Latino cu studenți Erasmus.','https://www.livetickets.ro/evenimente/petrecere'],
- ['sam','23:00','Bairam ca-n anii 90 by Remi','B52 The Club','','Nostalgie și cântat cu toții.',''],
- ['sam','22:00','A.M.C × MC Phantom – Noisebreak','Quantic','','Drum & bass.','https://www.fest.ro/ro/bucuresti'],
- ['sam','22:00','PW: Detroit In Effect, Maria Antoaneta, Syntelman','Platforma Wolff','50 lei','Techno.','https://www.livetickets.ro/evenimente/petrecere'],
- ['sam','22:00','Iuly Neamțu','Princess Club','50–80 lei','Manele.','https://www.livetickets.ro/evenimente/petrecere'],
- ['sam','21:00','Interbelic – seară normală de sâmbătă','Interbelic, Calea Victoriei 17','','Deschis vineri și sâmbătă 21:00–05:00. N-am găsit un eveniment special, e seara obișnuită.','https://www.fest.ro/ro/bucuresti/locuri/bazine/bar/interbelic-cocktail-bar'],
- ['sam','Seara','La Grande Bellezza Disco Bar','La Grande Bellezza, Calea Victoriei','','Petreceri până târziu în fiecare weekend (deci și vineri). N-am găsit un eveniment special anunțat. Merită rezervare.','https://lagrandebellezza.love/'],
- ['dum','18:45','Zdob și Zdub – lansare de album','Berăria H','79–179 lei','Energie maximă. Faceți rezervare la masă.','https://www.livetickets.ro/evenimente/beraria-h-1'],
- ['dum','23:30','Diana Matei & Taraful Cleante','Berăria H','59–149 lei','Continuarea serii după Zdob.','https://www.livetickets.ro/evenimente/beraria-h-1'],
- ['dum','15:00','Brașov: petrecere Sântandrei pe Tâmpa','Restaurant Panoramic','','Varianta wow: plecăm duminică dimineață, dormim la Brașov, ne întoarcem luni după-amiază.','https://zilesinopti.ro/?p=915759','Brașov'],
- ['dum','21:00','Brașov: Distroteca × Anda Adam','Strada Republicii 62','60–80 lei','Seara la Brașov, dacă alegem varianta asta.','https://www.livetickets.ro/evenimente/petrecere','Brașov'],
- ['dum','20:00',"Interbelic: Andrei's B'day Bash",'Interbelic, Calea Victoriei 17','Intrare gratuită','Petrecere listată public duminică seara.','https://www.livetickets.ro/evenimente/petrecere'],
- ['lun','18:45','Andrei Bănuță – de Sf. Andrei','Berăria H','89–199 lei','Încălzire pentru seara mare, a doua zi e liber.','https://berariah.ro/ev/concert-andrei-banuta-sf-andrei-261130'],
- ['lun','23:30',"Ziua lui Tzancă Uraganu'",'Berăria H','89–129 lei','Petrecere dublă: Sf. Andrei + ziua lui Tzancă.','https://www.livetickets.ro/evenimente/beraria-h-1'],
- ['lun','20:00','Interbelic: SO BIZZARE | A Popcorn Revival','Interbelic, Calea Victoriei 17','Intrare gratuită','Seara de Sf. Andrei, a doua zi e liber.','https://www.livetickets.ro/evenimente/petrecere'],
- ['mar','11:00','Parada de 1 Decembrie','Arcul de Triumf','Gratuit','Day drinking la Ionut Vama',''],
- ['mar','După-amiază','Mâncare bună + Târgul de Crăciun','Piața Constituției','','Chill, acasă devreme pentru miercuri.','']];
 
 const ADMIN_EMAIL='ardelean.alex2003@gmail.com';
 const DOMAIN='la-fam.app';
+const DEFAULT_GROUP='la-fam';
 const app=initializeApp(firebaseConfig),fs=getFirestore(app);
 const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence],popupRedirectResolver:browserPopupRedirectResolver});
 const gprov=new GoogleAuthProvider();gprov.setCustomParameters({prompt:'select_account'});
@@ -53,20 +29,49 @@ const DAYS=[
   {k:'mar',s:'Mar',d:'1',n:'Marți, 1 dec · chill',date:'2026-12-01'}];
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5h2c.8-1.4 2.3-2.5 4.3-2.5 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let guest=false,joinGuest=false,uid=null,isAdmin=false,photoData=null,started=false,seeding=false,mode='login',editTarget=null,busyAuth=false;
+let guest=false,joinGuest=false,uid=null,isAdmin=false,photoData=null,started=false,mode='login',editTarget=null,busyAuth=false;
+let gid=null,myGroups=[],groupInfo={};               // current group, groups I belong to, cached group docs
 const unsubs=[];
-const S={profiles:{},acts:[],likes:[],going:[],comments:[]};
+const S={profiles:{},shared:[],own:[],likes:[],going:[],comments:[]};
 const openC=new Set(),busy=new Set();
 const today=new Date().toISOString().slice(0,10);
 let day=ls.get('wb-day')||(DAYS.find(d=>d.date===today)||DAYS[0]).k;
+
+/* paths inside the current group */
+const G=(...p)=>['groups',gid,...p].join('/');
+const gdoc=(...p)=>doc(fs,G(...p));
+const gcol=(...p)=>collection(fs,G(...p));
+const allActs=()=>[...S.shared.map(a=>({...a,shared:true})),...S.own];
 
 function show(id){for(const s of ['gate','join','onb','msg','app'])$('#'+s).classList.toggle('hide',s!==id)}
 function msg(t,p){$('#msgT').textContent=t;$('#msgP').textContent=p||'';show('msg')}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
 const prof=id=>S.profiles[id]||{name:'Cineva'};
+const okImg=p=>typeof p==='string'&&p.startsWith('data:image/');
 function av(id){const p=prof(id);const n=esc(p.name||'?');
-  return typeof p.photo==='string'&&p.photo.startsWith('data:image/')?`<img class="av" src="${esc(p.photo)}" alt="${n}" title="${n}">`:`<span class="av" title="${n}">${esc((p.name||'?').charAt(0).toUpperCase())}</span>`}
+  return okImg(p.photo)?`<img class="av" src="${esc(p.photo)}" alt="${n}" title="${n}">`:`<span class="av" title="${n}">${esc((p.name||'?').charAt(0).toUpperCase())}</span>`}
 function fail(e){console.error(e);toast(e&&e.code==='permission-denied'?'Nu ai voie să faci asta.':'N-a mers, mai încearcă o dată.')}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const joinCode=pass=>sha('la-fam-join:'+pass.trim().toLowerCase());
+const slug=s=>s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30);
+function resizeImg(file,max,square,q){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{let sx=0,sy=0,sw=img.width,sh=img.height;if(square){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)/2;sw=sh=s}
+    const k=Math.min(1,max/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+    c.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q))};
+  img.onerror=rej;img.src=url})}
+
+/* ---------- group branding (login screen + header) ---------- */
+function brand(g){const info=groupInfo[g]||{};const title=info.title||info.name||'Bine baaaa';
+  for(const h of document.querySelectorAll('.brandT'))h.textContent=title;
+  $('#appT').textContent=title;document.title=title;
+  const photo=okImg(info.photo)?info.photo:'bg.jpg';
+  for(const i of document.querySelectorAll('img.hero'))i.src=photo;
+  document.documentElement.style.setProperty('--hero',`url("${photo.replace(/"/g,'')}")`)}
+async function loadGroup(g){if(groupInfo[g])return groupInfo[g];
+  try{const s=await getDoc(doc(fs,'groups',g));groupInfo[g]=s.exists()?s.data():{name:g}}catch(e){groupInfo[g]={name:g}}
+  return groupInfo[g]}
+const hashGroup=()=>{const h=decodeURIComponent(location.hash.slice(1));return /^[a-z0-9-]{2,30}$/.test(h)?h:null};
+{const g=hashGroup()||ls.get('wb-group')||DEFAULT_GROUP;loadGroup(g).then(()=>{if(!gid)brand(g)})}
 
 /* ---------- theme ---------- */
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>';
@@ -79,8 +84,7 @@ $('#themeBtn').addEventListener('click',()=>{const t=curTheme()==='dark'?'light'
 
 /* ---------- accounts ---------- */
 const cleanUser=u=>u.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9._-]/g,'');
-async function pwHash(user,pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('la-fam:'+user+':'+pw));
-  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const pwHash=(user,pw)=>sha('la-fam:'+user+':'+pw);
 const hasGoogle=u=>!!(u&&u.providerData.some(p=>p.providerId==='google.com'));
 const userLabel=u=>{if(!u)return'';const g=u.providerData.find(p=>p.providerId==='google.com');const e=u.providerData.find(p=>p.providerId==='password');
   return [e?'Utilizator: '+e.email.split('@')[0]:'',g?'Google: '+g.email:''].filter(Boolean).join(' · ')}
@@ -96,6 +100,15 @@ function setMode(m){mode=m;for(const b of document.querySelectorAll('.seg button
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)});
 function gateErr(t){$('#gateErr').textContent=t;if(!t)return;const f=$('#gateF');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 
+/* join a group with its password; returns the group id or throws 'bad-pass' */
+async function joinWithPassword(pass,asGuest){
+  const code=await joinCode(pass);const j=await getDoc(doc(fs,'joinCodes',code));
+  if(!j.exists())throw new Error('bad-pass');
+  const g=j.data().gid;
+  await setDoc(doc(fs,'groups',g,'members',uid),{code,guest:!!asGuest,at:Date.now()});
+  await setDoc(doc(fs,'users',uid),{groups:arrayUnion(g)},{merge:true});
+  ls.set('wb-group',g);return g}
+
 $('#gateF').addEventListener('submit',async e=>{e.preventDefault();if(busyAuth)return;
   if($('#un').value.includes('@'))return gateErr('Ai intrat cu Google? Apasă „Continuă cu Google”. Aici scrii doar utilizatorul tău (fără @).');
   const user=cleanUser($('#un').value),pw=$('#pw').value;
@@ -106,12 +119,13 @@ $('#gateF').addEventListener('submit',async e=>{e.preventDefault();if(busyAuth)r
   try{
     if(mode==='login'){await signInWithEmailAndPassword(auth,email,pass)}
     else{
-      const gp=$('#gp').value.trim().toLowerCase(),cur=auth.currentUser,upgrading=!!(cur&&cur.isAnonymous);
-      if(!gp&&!upgrading){gateErr('Scrie și parola găștii.');throw null}
+      const gp=$('#gp').value.trim(),cur=auth.currentUser,upgrading=!!(cur&&cur.isAnonymous);
+      if(!gp&&!upgrading){gateErr('Scrie și parola grupului tău.');throw null}
       let cred;
-      if(cur&&cur.isAnonymous){cred=await linkWithCredential(cur,EmailAuthProvider.credential(email,pass))}
+      if(upgrading)cred=await linkWithCredential(cur,EmailAuthProvider.credential(email,pass));
       else cred=await createUserWithEmailAndPassword(auth,email,pass);
-      if(gp)try{await setDoc(doc(fs,'members',cred.user.uid),{pass:gp,at:Date.now()})}catch(err){}
+      uid=cred.user.uid;
+      if(gp)try{await joinWithPassword(gp,false)}catch(err){}
       if(upgrading)toast('Gata! Acum intri cu '+user+' de oriunde.');
       await route(cred.user);
     }
@@ -136,40 +150,56 @@ getRedirectResult(auth).catch(e=>gateErr(authMsg(e)));
 msg('Se încarcă…','O secundă.');
 const slow=setTimeout(()=>msg('Nu mă pot conecta','Verifică internetul și reîncarcă pagina.'),12000);
 onAuthStateChanged(auth,u=>{clearTimeout(slow);route(u)});
+function showJoin(){$('#joinErr').textContent='';$('#jp').value='';
+  $('#joinT').textContent=joinGuest?'Doar te uiți':'Aproape gata';
+  $('#joinP').textContent=joinGuest?'Scrie parola grupului și vezi tot ce plănuim, fără cont.':'Scrie parola grupului tău ca să intri.';
+  $('#joinBack').classList.toggle('hide',!myGroups.length);show('join')}
 async function route(u){
-  if(!u){stopApp();guest=false;setMode(mode);return show('gate')}
-  uid=u.uid;
-  isAdmin=u.email===ADMIN_EMAIL;
+  if(!u){stopApp();guest=false;gid=null;myGroups=[];setMode(mode);brand(hashGroup()||ls.get('wb-group')||DEFAULT_GROUP);return show('gate')}
+  uid=u.uid;isAdmin=u.email===ADMIN_EMAIL;
   try{
-    const m=await getDoc(doc(fs,'members',uid));
-    if(!m.exists()){$('#joinErr').textContent='';
-      $('#joinT').textContent=joinGuest?'Doar te uiți':'Aproape gata';
-      $('#joinP').textContent=joinGuest?'Scrie parola găștii și vezi tot ce plănuim, fără cont.':'Scrie parola găștii ca să intri.';
-      return show('join')}
-    guest=!!m.data().guest&&!!u.isAnonymous;
-    if(guest)return startApp();
-    const p=await getDoc(doc(fs,'profiles',uid));const d=p.exists()?p.data():null;
-    if(d&&d.name&&d.photo){S.profiles[uid]=d;startApp()}else openOnboarding(uid);
-  }catch(e){console.error(e);show('join')}
+    if(isAdmin)await migrateIfNeeded();
+    const us=await getDoc(doc(fs,'users',uid));
+    myGroups=us.exists()&&Array.isArray(us.data().groups)?[...us.data().groups]:[];
+    if(isAdmin){try{const all=await getDocs(collection(fs,'groups'));all.forEach(d=>{groupInfo[d.id]=d.data();if(!myGroups.includes(d.id))myGroups.push(d.id)})}catch(e){console.error(e)}}
+    if(!myGroups.length)return showJoin();
+    const want=hashGroup(),saved=ls.get('wb-group');
+    await enterGroup(myGroups.includes(want)?want:myGroups.includes(saved)?saved:myGroups[0]);
+  }catch(e){console.error(e);showJoin()}
 }
-$('#joinF').addEventListener('submit',async e=>{e.preventDefault();const gp=$('#jp').value.trim().toLowerCase();if(!gp||!uid)return;
-  try{await setDoc(doc(fs,'members',uid),{pass:gp,guest:joinGuest,at:Date.now()});route(auth.currentUser)}
-  catch(err){$('#joinErr').textContent='Parola găștii e greșită.'}});
+async function enterGroup(g){
+  stopApp();gid=g;ls.set('wb-group',g);await loadGroup(g);brand(g);
+  let m=await getDoc(gdoc('members',uid));
+  if(!m.exists()){
+    if(!isAdmin){myGroups=myGroups.filter(x=>x!==g);return myGroups.length?enterGroup(myGroups[0]):showJoin()}
+    await setDoc(gdoc('members',uid),{admin:true,at:Date.now()});m=await getDoc(gdoc('members',uid));
+  }
+  guest=!!m.data().guest&&!!auth.currentUser.isAnonymous;
+  if(guest)return startApp();
+  const p=await getDoc(gdoc('profiles',uid));const d=p.exists()?p.data():null;
+  if(d&&d.name&&d.photo){S.profiles[uid]=d;return startApp()}
+  // new in this group: suggest the profile from another group
+  let pre=null;for(const o of myGroups)if(o!==g){try{const q=await getDoc(doc(fs,'groups',o,'profiles',uid));if(q.exists()){pre=q.data();break}}catch(e){}}
+  openOnboarding(uid,pre);
+}
+$('#joinF').addEventListener('submit',async e=>{e.preventDefault();const gp=$('#jp').value.trim();if(!gp||!uid)return;
+  try{const g=await joinWithPassword(gp,joinGuest);if(!myGroups.includes(g))myGroups.push(g);await enterGroup(g)}
+  catch(err){console.error(err);$('#joinErr').textContent='Parola grupului e greșită.'}});
 $('#joinOut').addEventListener('click',()=>{joinGuest=false;signOut(auth)});
+$('#joinBack').addEventListener('click',()=>enterGroup(gid&&myGroups.includes(gid)?gid:myGroups[0]));
 $('#guestBtn').addEventListener('click',async()=>{joinGuest=true;gateErr('');
-  const cur=auth.currentUser;if(cur){joinGuest=true;return route(cur)}
+  const cur=auth.currentUser;if(cur)return showJoin();
   try{await signInAnonymously(auth)}catch(e){gateErr(authMsg(e))}});
 
 /* ---------- profile (own, or someone else's for the admin) ---------- */
-function openOnboarding(target){
-  editTarget=target||uid;const self=editTarget===uid,p=S.profiles[editTarget],edit=!!(p&&p.name);
+function openOnboarding(target,prefill){
+  editTarget=target||uid;const self=editTarget===uid,p=S.profiles[editTarget]||prefill,edit=!!(S.profiles[editTarget]&&S.profiles[editTarget].name);
   photoData=p?p.photo||null:null;$('#nm').value=p?p.name||'':'';
   $('#onbT').textContent=!edit?'Cine ești?':self?'Profilul tău':'Profilul lui '+(p.name||'');
   $('#onbCancel').classList.toggle('hide',!edit);$('#onbErr').textContent='';
-  const u=auth.currentUser;
-  const anon=!!(u&&u.isAnonymous);
+  const u=auth.currentUser,anon=!!(u&&u.isAnonymous);
   $('#acct').classList.toggle('hide',!self&&!isAdmin);
-  $('#acctInfo').textContent=!self?'Ești admin: poți schimba numele, poza sau șterge contul.':anon?'Contul tău e salvat doar pe telefonul ăsta. Fă-ți utilizator și parolă ca să intri de oriunde.':userLabel(u);
+  $('#acctInfo').textContent=!self?'Ești admin: poți schimba numele, poza sau scoate omul din grup.':anon?'Contul tău e salvat doar pe telefonul ăsta. Fă-ți utilizator și parolă ca să intri de oriunde.':userLabel(u);
   $('#saveAcc').classList.toggle('hide',!self||!anon);
   $('#linkG').classList.toggle('hide',!self||hasGoogle(u));
   $('#logoutBtn').classList.toggle('hide',!self);
@@ -182,17 +212,14 @@ function paintSelfie(){const b=$('#selfieBox');
   if(photoData){const i=new Image();i.src=photoData;i.alt='Selfie';b.appendChild(i)}}
 function checkOnb(){$('#onbBtn').disabled=!(photoData&&$('#nm').value.trim().length>=2)}
 $('#nm').addEventListener('input',checkOnb);
-$('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
-  const url=URL.createObjectURL(f);const img=new Image();
-  img.onload=()=>{const s=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=220;
-    c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,220,220);
-    photoData=c.toDataURL('image/jpeg',.78);URL.revokeObjectURL(url);paintSelfie();checkOnb()};
-  img.onerror=()=>{$('#onbErr').textContent='Nu pot citi poza, încearcă alta.'};img.src=url;e.target.value=''});
+$('#photo').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{photoData=await resizeImg(f,220,true,.78);paintSelfie();checkOnb()}catch(err){$('#onbErr').textContent='Nu pot citi poza, încearcă alta.'}
+  e.target.value=''});
 $('#onbCancel').addEventListener('click',()=>startApp());
 $('#onbF').addEventListener('submit',async e=>{e.preventDefault();const name=$('#nm').value.trim().slice(0,24);
   if(!photoData||name.length<2)return;$('#onbBtn').disabled=true;
   const old=S.profiles[editTarget]||{};
-  try{await setDoc(doc(fs,'profiles',editTarget),{name,photo:photoData,at:old.at||Date.now()});
+  try{await setDoc(gdoc('profiles',editTarget),{name,photo:photoData,at:old.at||Date.now()});
     S.profiles[editTarget]={...old,name,photo:photoData};startApp()}
   catch(err){console.error(err);$('#onbBtn').disabled=false;$('#onbErr').textContent='N-a mers salvarea, mai încearcă.'}});
 $('#linkG').addEventListener('click',async()=>{const u=auth.currentUser;if(!u)return;
@@ -203,49 +230,49 @@ $('#logoutBtn').addEventListener('click',()=>signOut(auth));
 $('#saveAcc').addEventListener('click',()=>{setMode('signup');$('#gp').classList.add('hide');$('#gateErr').textContent='';show('gate')});
 $('#delAcc').addEventListener('click',()=>confirmDelAccount(editTarget));
 function confirmDelAccount(t){const p=prof(t),m=$('#modal');
-  m.innerHTML=`<div class="sheet"><h2>Ștergi contul lui ${esc(p.name)}?</h2><p>Dispar profilul, like-urile, „Merg și eu” și comentariile lui. Activitățile adăugate de el rămân. Nu se poate anula.</p>
-    <div class="row"><button class="btn sec" id="dN">Nu</button><button class="btn" id="dY">Da, șterge</button></div></div>`;
+  m.innerHTML=`<div class="sheet"><h2>Scoți pe ${esc(p.name)} din grup?</h2><p>Dispar profilul, like-urile, „Merg și eu” și comentariile lui din grupul ăsta. Activitățile adăugate de el rămân. Nu se poate anula.</p>
+    <div class="row"><button class="btn sec" id="dN">Nu</button><button class="btn" id="dY">Da, scoate-l</button></div></div>`;
   m.classList.remove('hide');$('#dN').onclick=closeModal;
   $('#dY').onclick=async()=>{closeModal();try{
-    for(const col of ['likes','going','comments'])for(const x of S[col].filter(x=>x.uid===t))await deleteDoc(doc(fs,col,x.id));
-    await deleteDoc(doc(fs,'profiles',t));await deleteDoc(doc(fs,'members',t));
-    delete S.profiles[t];toast('Cont șters.');startApp()}catch(e){fail(e)}}}
+    for(const col of ['likes','going','comments'])for(const x of S[col].filter(x=>x.uid===t))await deleteDoc(gdoc(col,x.id));
+    await deleteDoc(gdoc('profiles',t));await deleteDoc(gdoc('members',t));
+    try{await updateDoc(doc(fs,'users',t),{groups:arrayRemove(gid)})}catch(e){}
+    delete S.profiles[t];toast('Gata.');startApp()}catch(e){fail(e)}}}
 
-/* ---------- live data ---------- */
+/* ---------- live data (current group + shared events) ---------- */
 function chrome(){$('#ro').classList.toggle('hide',!guest);$('#addBtn').classList.toggle('hide',guest);
-  $('#profBtn').classList.toggle('hide',guest);$('#signupBtn').classList.toggle('hide',!guest);$('#adminBtn').classList.toggle('hide',!isAdmin)}
+  $('#profBtn').classList.toggle('hide',guest);$('#signupBtn').classList.toggle('hide',!guest);$('#adminBtn').classList.toggle('hide',!isAdmin);
+  $('#grpBtn').textContent=(groupInfo[gid]&&groupInfo[gid].name||gid)+' ▾'}
 function startApp(){show('app');chrome();if(started)return render();started=true;
   const stale=setTimeout(()=>$('#stale').classList.remove('hide'),10000);
-  const sub=(col,fn)=>unsubs.push(onSnapshot(collection(fs,col),s=>{if(!s.metadata.fromCache){clearTimeout(stale);$('#stale').classList.add('hide')}fn(s);render()},
+  const sub=(ref,fn)=>unsubs.push(onSnapshot(ref,s=>{if(!s.metadata.fromCache){clearTimeout(stale);$('#stale').classList.add('hide')}fn(s);render()},
     e=>{console.error(e);clearTimeout(stale);$('#stale').classList.remove('hide')}));
-  sub('profiles',s=>{S.profiles={};s.forEach(d=>S.profiles[d.id]=d.data())});
-  sub('acts',s=>{S.acts=s.docs.map(d=>({id:d.id,...d.data()}));if(s.empty&&!s.metadata.fromCache)seed()});
-  sub('likes',s=>{S.likes=s.docs.map(d=>({id:d.id,...d.data()}))});
-  sub('going',s=>{S.going=s.docs.map(d=>({id:d.id,...d.data()}))});
-  sub('comments',s=>{S.comments=s.docs.map(d=>({id:d.id,...d.data()}))});
+  const rows=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+  sub(gcol('profiles'),s=>{S.profiles={};s.forEach(d=>S.profiles[d.id]=d.data())});
+  sub(collection(fs,'acts'),s=>{S.shared=rows(s)});
+  sub(gcol('acts'),s=>{S.own=rows(s)});
+  sub(gcol('likes'),s=>{S.likes=rows(s)});
+  sub(gcol('going'),s=>{S.going=rows(s)});
+  sub(gcol('comments'),s=>{S.comments=rows(s)});
   render();
 }
-function stopApp(){while(unsubs.length)unsubs.pop()();started=false;S.profiles={};S.acts=[];S.likes=[];S.going=[];S.comments=[];openC.clear()}
-async function seed(){if(seeding)return;seeding=true;
-  try{const b=writeBatch(fs);b.set(doc(fs,'meta','seeded'),{by:uid,at:Date.now()});
-    SEED.forEach((r,i)=>b.set(doc(fs,'acts','s'+String(i+1).padStart(2,'0')),{day:r[0],time:r[1],title:r[2],place:r[3],price:r[4],desc:r[5],link:r[6],city:r[7]||'',createdBy:uid,createdAt:i+1}));
-    await b.commit()}catch(e){/* already seeded by someone else */}}
+function stopApp(){while(unsubs.length)unsubs.pop()();started=false;S.profiles={};S.shared=[];S.own=[];S.likes=[];S.going=[];S.comments=[];openC.clear()}
 
 /* ---------- render ---------- */
 function render(){
-  const me=uid;
+  const me=uid,ACTS=allActs();
   const ids=Object.keys(S.profiles).sort((a,b)=>a===me?-1:b===me?1:(S.profiles[a].at||0)-(S.profiles[b].at||0));
   $('#crew').innerHTML=ids.map(id=>`<button class="${id===me?'me':isAdmin?'other':''}" data-prof="${esc(id)}" aria-label="${id===me?'Editează profilul':esc(prof(id).name)}">${av(id)}<small>${id===me?'Tu':esc(prof(id).name)}</small></button>`).join('');
-  $('#tabs').innerHTML=DAYS.map(d=>{const n=S.acts.filter(a=>a.day===d.k).length;
+  $('#tabs').innerHTML=DAYS.map(d=>{const n=ACTS.filter(a=>a.day===d.k).length;
     return `<button role="tab" aria-selected="${d.k===day}" data-day="${d.k}">${d.s}<b>${d.d}</b><small>${n} opț.</small></button>`}).join('');
   const D=DAYS.find(d=>d.k===day)||DAYS[0];$('#dayT').textContent=D.n;
   const cnt=(arr,id)=>arr.filter(x=>x.actId===id);
-  const acts=S.acts.filter(a=>a.day===D.k).map(a=>({...a,L:cnt(S.likes,a.id),G:cnt(S.going,a.id),C:cnt(S.comments,a.id).sort((x,y)=>(x.at||0)-(y.at||0))}))
+  const acts=ACTS.filter(a=>a.day===D.k).map(a=>({...a,L:cnt(S.likes,a.id),G:cnt(S.going,a.id),C:cnt(S.comments,a.id).sort((x,y)=>(x.at||0)-(y.at||0))}))
     .sort((a,b)=>b.L.length-a.L.length||(a.createdAt||0)-(b.createdAt||0));
   if(!acts.length){$('#list').innerHTML='<div class="empty">Nimic pe ziua asta încă. Apasă „+ Adaugă”.</div>';return}
   $('#list').innerHTML=acts.map((a,i)=>{
     const win=i===0&&a.L.length>0,liked=a.L.some(x=>x.uid===me),going=a.G.some(x=>x.uid===me);
-    const mine=a.createdBy===me||isAdmin;
+    const mine=a.shared?isAdmin:(a.createdBy===me||isAdmin);
     const meta=[a.place,a.price].filter(Boolean).map(esc).join(' · ');
     const link=typeof a.link==='string'&&a.link.startsWith('https://')?`<a href="${esc(a.link)}" target="_blank" rel="noopener">Detalii / bilete</a>`:'';
     const map=a.place?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place+(a.city?' '+a.city:' București'))}" target="_blank" rel="noopener">Hartă</a>`:'';
@@ -265,7 +292,7 @@ function render(){
           ${a.G.length?`<span class="stack">${a.G.slice(0,6).map(x=>av(x.uid)).join('')}</span>`:''}
         </div>
         ${a.G.length?`<div class="who">Merg: ${goingNames.map(esc).join(', ')}</div>`:''}
-        ${mine&&!guest?`<div class="own"><button data-a="edit" data-id="${esc(a.id)}">Editează</button><button data-a="del" data-id="${esc(a.id)}">Șterge</button></div>`:''}
+        ${mine&&!guest?`<div class="own">${a.shared?'<span class="who">Pentru toate grupurile</span>':''}<button data-a="edit" data-id="${esc(a.id)}">Editează</button><button data-a="del" data-id="${esc(a.id)}">Șterge</button></div>`:''}
         ${openC.has(a.id)?`<div class="cm">${a.C.map(c=>`<div class="c">${av(c.uid)}<div><b>${esc(prof(c.uid).name)}</b><p>${esc(c.text)}</p></div>${(c.uid===me||isAdmin)?`<button data-a="delc" data-id="${esc(c.id)}" aria-label="Șterge comentariul">×</button>`:''}</div>`).join('')||'<p class="who">Niciun comentariu încă.</p>'}
           ${guest?'':`<form class="cf" data-id="${esc(a.id)}"><input maxlength="300" placeholder="Scrie ceva…" aria-label="Comentariu"><button type="submit">Trimite</button></form>`}</div>`:''}
       </div></article>`}).join('');
@@ -274,32 +301,27 @@ function render(){
 /* ---------- actions ---------- */
 async function toggle(col,actId){const key=actId+'__'+uid;if(busy.has(col+key))return;busy.add(col+key);
   const has=S[col].some(x=>x.id===key);
-  try{has?await deleteDoc(doc(fs,col,key)):await setDoc(doc(fs,col,key),{actId,uid,at:Date.now()})}catch(e){fail(e)}
+  try{has?await deleteDoc(gdoc(col,key)):await setDoc(gdoc(col,key),{actId,uid,at:Date.now()})}catch(e){fail(e)}
   busy.delete(col+key)}
+const actRef=a=>a.shared?doc(fs,'acts',a.id):gdoc('acts',a.id);
 $('#crew').addEventListener('click',e=>{const b=e.target.closest('[data-prof]');if(!b)return;const id=b.dataset.prof;if(id===uid||isAdmin)openOnboarding(id)});
 $('#profBtn').addEventListener('click',()=>openOnboarding(uid));
 $('#outBtn').addEventListener('click',()=>{$('#pw').value='';$('#gp').value='';joinGuest=false;signOut(auth)});
 $('#signupBtn').addEventListener('click',async()=>{joinGuest=false;await signOut(auth);setMode('signup')});
-$('#adminBtn').addEventListener('click',adminPanel);
-function adminPanel(){const m=$('#modal');
-  const ids=Object.keys(S.profiles).sort((a,b)=>(S.profiles[a].name||'').localeCompare(S.profiles[b].name||''));
-  m.innerHTML=`<div class="sheet"><h2>Conturi (${ids.length})</h2><p class="who">Schimbă nume și poze sau șterge conturile în plus.</p><ul class="alist">${ids.map(id=>`<li>${av(id)}<span class="nm">${esc(prof(id).name)}${id===uid?' (tu)':''}<small>…${esc(id.slice(-6))}</small></span><button data-ae="${esc(id)}">Editează</button>${id===uid?'':`<button class="del" data-ad="${esc(id)}">Șterge</button>`}</li>`).join('')}</ul>
-    <div class="row"><button class="btn sec" id="aC">Închide</button></div></div>`;
-  m.classList.remove('hide');$('#aC').onclick=closeModal;
-  m.querySelector('.alist').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.ae){closeModal();openOnboarding(b.dataset.ae)}else if(b.dataset.ad)confirmDelAccount(b.dataset.ad)}}
+$('#adminBtn').addEventListener('click',()=>adminPanel('people'));
+$('#grpBtn').addEventListener('click',groupSwitcher);
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;day=b.dataset.day;ls.set('wb-day',day);render()});
 $('#addBtn').addEventListener('click',()=>form(null));
 $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.dataset.id,a=b.dataset.a;
   if(a==='like')toggle('likes',id);
   else if(a==='go')toggle('going',id);
   else if(a==='cm'){openC.has(id)?openC.delete(id):openC.add(id);render()}
-  else if(a==='edit')form(S.acts.find(x=>x.id===id));
+  else if(a==='edit')form(allActs().find(x=>x.id===id));
   else if(a==='del')confirmDel(id);
-  else if(a==='delc')deleteDoc(doc(fs,'comments',id)).catch(fail)});
+  else if(a==='delc')deleteDoc(gdoc('comments',id)).catch(fail)});
 $('#list').addEventListener('submit',async e=>{e.preventDefault();const f=e.target.closest('.cf');if(!f)return;
   const inp=f.querySelector('input'),text=inp.value.trim().slice(0,300);if(!text)return;inp.disabled=true;
-  try{await addDoc(collection(fs,'comments'),{actId:f.dataset.id,uid,text,at:Date.now()});inp.value=''}catch(err){fail(err)}
+  try{await addDoc(gcol('comments'),{actId:f.dataset.id,uid,text,at:Date.now()});inp.value=''}catch(err){fail(err)}
   inp.disabled=false;inp.focus()});
 
 function closeModal(){$('#modal').classList.add('hide');$('#modal').innerHTML=''}
@@ -314,16 +336,103 @@ function form(a){const m=$('#modal'),v=k=>esc(a?a[k]||'':'');
     <div><label for="fR">Preț</label><input id="fR" maxlength="30" placeholder="50 lei" value="${v('price')}"></div></div>
     <label for="fX">Detalii</label><textarea id="fX" maxlength="400">${v('desc')}</textarea>
     <label for="fL">Link (https://…)</label><input id="fL" maxlength="300" inputmode="url" value="${v('link')}">
+    ${isAdmin&&!a?'<label class="chk"><input type="checkbox" id="fS"> Pentru toate grupurile</label>':''}
     <div class="row"><button type="button" class="btn sec" id="fC">Renunță</button><button class="btn" type="submit">Salvează</button></div></form>`;
   m.classList.remove('hide');$('#fT').focus();$('#fC').onclick=closeModal;
   $('#actF').onsubmit=async e=>{e.preventDefault();const title=$('#fT').value.trim();if(!title)return;
     let link=$('#fL').value.trim();if(link&&!link.startsWith('https://'))link=link.startsWith('http://')?'':'https://'+link;
     const d={title,day:$('#fD').value,time:$('#fH').value.trim(),place:$('#fP').value.trim(),price:$('#fR').value.trim(),desc:$('#fX').value.trim(),link,updatedAt:Date.now()};
     const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
-    try{if(a)await updateDoc(doc(fs,'acts',a.id),d);else await addDoc(collection(fs,'acts'),{...d,city:'',createdBy:uid,createdAt:Date.now()});
+    try{if(a)await updateDoc(actRef(a),d);
+      else await addDoc($('#fS')&&$('#fS').checked?collection(fs,'acts'):gcol('acts'),{...d,city:'',createdBy:uid,createdAt:Date.now()});
       day=d.day;ls.set('wb-day',day);closeModal();render()}catch(err){btn.disabled=false;fail(err)}}}
-function confirmDel(id){const a=S.acts.find(x=>x.id===id);if(!a)return;const m=$('#modal');
-  m.innerHTML=`<div class="sheet"><h2>Ștergi „${esc(a.title)}”?</h2><p>Dispare și tot ce ține de ea. Nu se poate anula.</p>
+function confirmDel(id){const a=allActs().find(x=>x.id===id);if(!a)return;const m=$('#modal');
+  m.innerHTML=`<div class="sheet"><h2>Ștergi „${esc(a.title)}”?</h2><p>${a.shared?'Dispare din <b>toate grupurile</b>. ':''}Nu se poate anula.</p>
     <div class="row"><button class="btn sec" id="dN">Nu</button><button class="btn" id="dY">Da, șterge</button></div></div>`;
   m.classList.remove('hide');$('#dN').onclick=closeModal;
-  $('#dY').onclick=async()=>{closeModal();try{await deleteDoc(doc(fs,'acts',id))}catch(e){fail(e)}}}
+  $('#dY').onclick=async()=>{closeModal();try{await deleteDoc(actRef(a))}catch(e){fail(e)}}}
+
+/* ---------- group switcher ---------- */
+async function groupSwitcher(){const m=$('#modal');
+  for(const g of myGroups)await loadGroup(g);
+  m.innerHTML=`<div class="sheet"><h2>Grupurile tale</h2><ul class="alist">${myGroups.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(groupInfo[g].photo)?groupInfo[g].photo:'bg.jpg')}')"></span><span class="nm">${esc(groupInfo[g].name||g)}${g===gid?' <small>acum aici</small>':''}</span>${g===gid?'':`<button data-go="${esc(g)}">Intră</button>`}</li>`).join('')}</ul>
+    <form id="moreF" class="cf" style="margin-top:14px"><input id="moreP" type="password" placeholder="Parola altui grup" aria-label="Parola altui grup"><button type="submit">Intră</button></form>
+    <p class="err2" id="moreErr"></p>
+    <div class="row"><button class="btn sec" id="sC">Închide</button></div></div>`;
+  m.classList.remove('hide');$('#sC').onclick=closeModal;
+  m.querySelector('.alist').onclick=e=>{const b=e.target.closest('[data-go]');if(b){closeModal();enterGroup(b.dataset.go)}};
+  $('#moreF').onsubmit=async e=>{e.preventDefault();const p=$('#moreP').value.trim();if(!p)return;
+    try{const g=await joinWithPassword(p,!!(auth.currentUser&&auth.currentUser.isAnonymous));if(!myGroups.includes(g))myGroups.push(g);closeModal();enterGroup(g)}
+    catch(err){$('#moreErr').textContent='Parola grupului e greșită.'}}}
+
+/* ---------- admin: people in this group + all groups ---------- */
+async function adminPanel(tab){const m=$('#modal');
+  const tabs=`<div class="seg seg2"><button type="button" data-t="people" aria-selected="${tab==='people'}">Oameni</button><button type="button" data-t="groups" aria-selected="${tab==='groups'}">Grupuri</button></div>`;
+  if(tab==='people'){
+    const ids=Object.keys(S.profiles).sort((a,b)=>(S.profiles[a].name||'').localeCompare(S.profiles[b].name||''));
+    m.innerHTML=`<div class="sheet">${tabs}<h2>${esc(groupInfo[gid].name||gid)}: ${ids.length} oameni</h2><p class="who">Schimbă nume și poze sau scoate pe cineva din grupul ăsta.</p><ul class="alist">${ids.map(id=>`<li>${av(id)}<span class="nm">${esc(prof(id).name)}${id===uid?' (tu)':''}<small>…${esc(id.slice(-6))}</small></span><button data-ae="${esc(id)}">Editează</button>${id===uid?'':`<button class="del" data-ad="${esc(id)}">Scoate</button>`}</li>`).join('')}</ul>
+      <div class="row"><button class="btn sec" id="aC">Închide</button></div></div>`;
+  }else{
+    let all=[];try{const s=await getDocs(collection(fs,'groups'));all=s.docs.map(d=>{groupInfo[d.id]=d.data();return{id:d.id,...d.data()}})}catch(e){fail(e)}
+    m.innerHTML=`<div class="sheet">${tabs}<h2>Grupuri (${all.length})</h2><ul class="alist">${all.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(g.photo)?g.photo:'bg.jpg')}')"></span><span class="nm">${esc(g.name||g.id)}<small>${esc(location.origin+'/#'+g.id)}</small></span><button data-cp="${esc(g.id)}">Link</button><button data-ge="${esc(g.id)}">Editează</button></li>`).join('')}</ul>
+      <div class="row"><button class="btn sec" id="aC">Închide</button><button class="btn" id="aN">+ Grup nou</button></div></div>`;
+    $('#aN').onclick=()=>groupForm(null);
+  }
+  m.classList.remove('hide');$('#aC').onclick=closeModal;
+  m.querySelector('.seg2').onclick=e=>{const b=e.target.closest('[data-t]');if(b)adminPanel(b.dataset.t)};
+  m.querySelector('.alist').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.ae){closeModal();openOnboarding(b.dataset.ae)}
+    else if(b.dataset.ad)confirmDelAccount(b.dataset.ad)
+    else if(b.dataset.ge)groupForm(b.dataset.ge)
+    else if(b.dataset.cp){const url=location.origin+'/#'+b.dataset.cp;try{await navigator.clipboard.writeText(url);toast('Link copiat: '+url)}catch(err){toast(url)}}}}
+async function groupForm(g){const m=$('#modal'),info=g?groupInfo[g]||{}:{};let pass='';
+  if(g){try{const c=await getDoc(doc(fs,'groups',g,'private','config'));pass=c.exists()?c.data().pass||'':''}catch(e){}}
+  let photo=okImg(info.photo)?info.photo:null;
+  m.innerHTML=`<form class="sheet" id="gF"><h2>${g?'Editează grupul':'Grup nou'}</h2>
+    <label for="gN">Numele grupului *</label><input id="gN" required maxlength="30" value="${esc(info.name||'')}" placeholder="ex: Colegii de la birou">
+    <label for="gT">Titlul mare de pe ecranul de intrare</label><input id="gT" maxlength="30" value="${esc(info.title||'')}" placeholder="ex: Bine baaaa">
+    <label for="gP">Parola grupului *</label><input id="gP" required maxlength="40" value="${esc(pass)}" placeholder="o dai doar oamenilor din grup">
+    <label>Poza grupului</label><label class="gpick" for="gF2"><span id="gPrev">${photo?'':'Alege o poză'}</span></label><input id="gF2" type="file" accept="image/*" class="hide">
+    <p class="err2" id="gErr"></p>
+    <div class="row"><button type="button" class="btn sec" id="gC">Renunță</button><button class="btn" type="submit">Salvează</button></div></form>`;
+  m.classList.remove('hide');$('#gC').onclick=()=>adminPanel('groups');
+  const paint=()=>{const b=document.querySelector('.gpick');b.style.backgroundImage=photo?`url("${photo}")`:'';$('#gPrev').textContent=photo?'':'Alege o poză'};paint();
+  $('#gF2').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{photo=await resizeImg(f,900,false,.72);paint()}catch(err){$('#gErr').textContent='Nu pot citi poza.'}};
+  $('#gF').onsubmit=async e=>{e.preventDefault();const name=$('#gN').value.trim(),title=$('#gT').value.trim(),np=$('#gP').value.trim();
+    if(!name||!np)return;const btn=e.target.querySelector('[type=submit]');btn.disabled=true;$('#gErr').textContent='';
+    try{
+      const id=g||slug(name);if(!id)throw new Error('Numele trebuie să aibă litere.');
+      if(!g&&(await getDoc(doc(fs,'groups',id))).exists())throw new Error('Există deja un grup cu numele ăsta.');
+      const code=await joinCode(np),taken=await getDoc(doc(fs,'joinCodes',code));
+      if(taken.exists()&&taken.data().gid!==id)throw new Error('Parola asta e deja folosită de alt grup.');
+      const b=writeBatch(fs);
+      b.set(doc(fs,'groups',id),{name,title:title||name,photo:photo||null,updatedAt:Date.now(),...(g?{}:{createdAt:Date.now()})},{merge:true});
+      if(pass&&pass.toLowerCase()!==np.toLowerCase())b.delete(doc(fs,'joinCodes',await joinCode(pass)));
+      b.set(doc(fs,'joinCodes',code),{gid:id});
+      b.set(doc(fs,'groups',id,'private','config'),{pass:np});
+      if(!g){b.set(doc(fs,'groups',id,'members',uid),{admin:true,at:Date.now()});b.set(doc(fs,'users',uid),{groups:arrayUnion(id)},{merge:true})}
+      await b.commit();
+      groupInfo[id]={...info,name,title:title||name,photo};if(!myGroups.includes(id))myGroups.push(id);
+      toast(g?'Grup salvat.':'Grup creat! Link: '+location.origin+'/#'+id);adminPanel('groups');if(id===gid){brand(gid);chrome()}
+    }catch(err){console.error(err);btn.disabled=false;$('#gErr').textContent=err.code==='permission-denied'?'Nu ai voie.':err.message}}}
+
+/* ---------- one-time move of the old data into the la-fam group (runs once, by the admin) ---------- */
+async function migrateIfNeeded(){
+  try{if((await getDoc(doc(fs,'meta','migrated'))).exists())return}catch(e){console.error(e);return}
+  msg('Mut datele…','Pun tot ce exista în grupul La Fam. O singură dată.');
+  const g=DEFAULT_GROUP,code=await joinCode('show');
+  let photo=null;try{const r=await fetch('bg.jpg');photo=await resizeImg(await r.blob(),900,false,.72)}catch(e){}
+  const ops=[];const put=(path,data)=>ops.push([path,data]);const del=[];
+  put(`groups/${g}`,{name:'La Fam',title:'Bine baaaa',photo,createdAt:Date.now()});
+  put(`groups/${g}/private/config`,{pass:'show'});
+  put(`joinCodes/${code}`,{gid:g});
+  const get=async c=>(await getDocs(collection(fs,c))).docs;
+  for(const d of await get('members')){const x=d.data();put(`groups/${g}/members/${d.id}`,{code,guest:!!x.guest,at:x.at||Date.now()});put(`users/${d.id}`,{groups:[g]})}
+  put(`groups/${g}/members/${uid}`,{code,at:Date.now()});put(`users/${uid}`,{groups:[g]});
+  for(const c of ['profiles','likes','going','comments'])for(const d of await get(c))put(`groups/${g}/${c}/${d.id}`,d.data());
+  for(const d of await get('acts'))if(!/^s\d\d$/.test(d.id)){put(`groups/${g}/acts/${d.id}`,d.data());del.push(`acts/${d.id}`)}
+  put('meta/migrated',{at:Date.now(),by:uid});
+  for(let i=0;i<ops.length;i+=400){const b=writeBatch(fs);for(const [p,dt] of ops.slice(i,i+400))b.set(doc(fs,p),dt,{merge:true});await b.commit()}
+  if(del.length){const b=writeBatch(fs);for(const p of del)b.delete(doc(fs,p));await b.commit()}
+  toast('Datele vechi sunt acum în grupul La Fam.');
+}

@@ -27,7 +27,7 @@ button{cursor:pointer}
 .wrap{max-width:720px;margin:0 auto;padding:20px max(4vw,14px) 80px}
 /* gate & onboarding */
 .screen{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#1b060e;color:#fbeee6;position:relative;isolation:isolate}
-.screen::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(bg.jpg) center 55%/cover;filter:blur(22px) brightness(.38) saturate(1.3)}
+.screen::before{content:"";position:fixed;inset:-40px;z-index:-1;background:var(--hero,url(bg.jpg)) center 55%/cover;filter:blur(22px) brightness(.38) saturate(1.3)}
 .box{width:min(460px,100%);text-align:center;background:rgb(43 8 20/.72);border:1px solid rgb(255 255 255/.12);border-radius:26px;padding:0 20px 22px;box-shadow:0 30px 60px -20px rgb(0 0 0/.7);backdrop-filter:blur(6px)}
 .hero{display:block;width:calc(100% + 40px);margin:0 -20px 18px;aspect-ratio:1478/1300;object-fit:cover;object-position:center 62%;border-radius:26px 26px 0 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 #onb .hero{aspect-ratio:1478/820}
@@ -55,6 +55,12 @@ button{cursor:pointer}
 .ghost2{display:block;width:100%;min-height:44px;margin-top:6px;border-radius:999px;border:1px solid rgb(255 255 255/.3);background:none;color:#fbeee6;font-weight:700}
 .ghost2.danger{border-color:#ff8a8a;color:#ffb3b3}
 .crew button.other{cursor:pointer}
+.grp{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--acc);cursor:pointer;min-height:32px}
+.gimg{width:44px;height:44px;border-radius:12px;background:#333 center/cover;flex:none}
+.gpick{display:grid;place-items:center;height:140px;border-radius:14px;border:2px dashed var(--line);background:var(--bg) center/cover;cursor:pointer;color:var(--mut);font-weight:700}
+.chk{display:flex!important;align-items:center;gap:8px;margin-top:12px!important}.chk input{width:auto!important;min-height:0!important}
+.err2{color:#d33;font-weight:600;min-height:1em;margin:6px 0 0}
+.seg2{background:var(--bg)!important;margin-bottom:12px!important}.seg2 button{color:var(--mut)!important}.seg2 button[aria-selected=true]{background:var(--acc)!important;color:var(--acci)!important}
 .alist{list-style:none;margin:0;padding:0}.alist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .alist .av{width:40px;height:40px}.alist .nm{flex:1;font-weight:700}.alist small{display:block;color:var(--mut);font-weight:400;font-size:13px}
 .alist button{min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700}
@@ -134,7 +140,7 @@ header h1{font-size:clamp(34px,8vw,50px);margin:0}
 <section id="gate" class="screen hide">
   <div class="box">
     <img class="hero" src="bg.jpg" alt="Gașca">
-    <h1>Bine baaaa</h1>
+    <h1 class="brandT">Bine baaaa</h1>
     <p>27 noiembrie – 1 decembrie. Doar pentru gașcă.</p>
     <div class="seg" role="tablist">
       <button type="button" role="tab" data-mode="login" aria-selected="true">Am cont</button>
@@ -143,7 +149,7 @@ header h1{font-size:clamp(34px,8vw,50px);margin:0}
     <form id="gateF" autocomplete="on">
       <input class="field" id="un" maxlength="40" placeholder="Utilizator (ex: alex)" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Utilizator">
       <input class="field" id="pw" type="password" placeholder="Parola ta" autocomplete="current-password" aria-label="Parola ta">
-      <input class="field hide" id="gp" type="password" placeholder="Parola găștii (o știi de la Alex)" autocomplete="off" aria-label="Parola găștii">
+      <input class="field hide" id="gp" type="password" placeholder="Parola grupului tău (o știi de la Alex)" autocomplete="off" aria-label="Parola grupului">
       <button class="btn full" type="submit" id="gateBtn">Intră</button>
     </form>
     <div class="or"><span>sau</span></div>
@@ -158,9 +164,10 @@ header h1{font-size:clamp(34px,8vw,50px);margin:0}
     <img class="hero" src="bg.jpg" alt="Gașca">
     <h1 id="joinT">Aproape gata</h1>
     <p id="joinP">Scrie parola găștii ca să intri.</p>
-    <input class="field" id="jp" type="password" placeholder="Parola găștii" autocomplete="off" aria-label="Parola găștii">
+    <input class="field" id="jp" type="password" placeholder="Parola grupului" autocomplete="off" aria-label="Parola grupului">
     <button class="btn full" type="submit">Intră</button>
     <div class="err" id="joinErr" role="alert"></div>
+    <button type="button" class="ghost hide" id="joinBack">Înapoi la grupul meu</button>
     <button type="button" class="ghost" id="joinOut">Folosește alt cont</button>
   </form>
 </section>
@@ -193,7 +200,7 @@ header h1{font-size:clamp(34px,8vw,50px);margin:0}
 <main id="app" class="hide">
   <div class="wrap">
     <header>
-      <div><h1>Bine baaaa</h1><p class="sub">27 nov – 1 dec · votează, comentează, adaugă</p></div>
+      <div><h1 id="appT">Bine baaaa</h1><p class="sub"><button id="grpBtn" class="grp" type="button">La Fam ▾</button> · votează, comentează, adaugă</p></div>
       <div class="top"><button id="themeBtn" aria-label="Schimbă tema"></button><button id="adminBtn" class="hide">Admin</button><button id="signupBtn" class="hide">Fă-ți cont</button><button id="profBtn">Profil</button><button id="outBtn">Ieși</button></div>
     </header>
     <div class="crew" id="crew"></div>
