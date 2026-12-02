@@ -38,3 +38,8 @@ Format:
 
 ## Grupuri fără evenimente comune
 La crearea sau editarea unui grup (Admin → Grupuri) există bifa „Evenimente comune”. Debifată (`defaultEvents: false` în `groups/{id}`), grupul nu vede lista săptămânală și nici evenimentele „pentru toate grupurile”, doar ce adaugă membrii lui (de exemplu un grup de Revelion).
+
+
+## Unde stă lista săptămânală
+
+`events.json` se citește de pe ramura `data` (raw.githubusercontent.com), deci agentul de miercuri împinge acolo și Netlify nu face deploy. Copia din `main` e doar rezervă.

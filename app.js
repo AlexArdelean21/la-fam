@@ -45,8 +45,9 @@ const upcoming=a=>typeof a.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&a.
 const usesDefaults=()=>!(gid&&groupInfo[gid]&&groupInfo[gid].defaultEvents===false);
 const allActs=()=>[...(usesDefaults()?[...S.feed.map(a=>({...a,feed:true})),...S.shared.map(a=>({...a,shared:true}))]:[]),...S.own].filter(upcoming);
 const dayList=()=>[...new Set(allActs().map(a=>a.date))].sort();
-/* the weekly list written by the Wednesday agent (events.json in the repo) */
-async function loadFeed(){try{const r=await fetch('events.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+/* the weekly list written by the Wednesday agent: events.json on the `data` branch (no Netlify deploy needed); falls back to the copy on the site */
+const FEED_URLS=['https://raw.githubusercontent.com/AlexArdelean21/la-fam/data/events.json','events.json'];
+async function loadFeed(){try{let r=null;for(const u of FEED_URLS){try{r=await fetch(u+'?'+Date.now(),{cache:'no-store'});if(r.ok)break}catch(e){r=null}}if(!r||!r.ok)return;const j=await r.json();
   S.feed=(Array.isArray(j.events)?j.events:[]).filter(e=>e&&typeof e.id==='string'&&/^[a-z0-9-]{3,80}$/.test(e.id)&&typeof e.title==='string'&&upcoming(e))
     .map(e=>({id:e.id,date:e.date,time:String(e.time||''),title:e.title,place:String(e.place||''),city:String(e.city||''),price:String(e.price||''),desc:String(e.desc||''),link:String(e.link||''),createdAt:e.order||0}));
   render()}catch(e){console.error(e)}}
@@ -280,7 +281,7 @@ function render(){
   const DL=dayList();if(!DL.includes(day))day=DL[0]||'';
   $('#tabs').innerHTML=DL.map(k=>{const d=dayInfo(k),n=ACTS.filter(a=>a.date===k).length;
     return `<button role="tab" aria-selected="${k===day}" data-day="${k}">${esc(d.s)}<b>${esc(d.d)}</b><small>${n} opț.</small></button>`}).join('');
-  if(!DL.length){$('#dayT').textContent='Weekendul ăsta';$('#list').innerHTML='<div class="empty">Încă nu sunt petreceri pe listă. Lista nouă vine miercuri, sau adaugă tu ceva.</div>';return}
+  if(!DL.length){$('#dayT').textContent='Weekendul ăsta';$('#list').innerHTML='<div class="empty">'+(usesDefaults()?'Încă nu sunt petreceri pe listă. Lista nouă vine miercuri, sau adaugă tu ceva.':'Încă nu sunt evenimente aici. Adaugă tu ceva.')+'</div>';return}
   const D=dayInfo(day);$('#dayT').textContent=D.n;
   const cnt=(arr,id)=>arr.filter(x=>x.actId===id);
   const acts=ACTS.filter(a=>a.date===D.k).map(a=>({...a,L:cnt(S.likes,a.id),G:cnt(S.going,a.id),C:cnt(S.comments,a.id).sort((x,y)=>(x.at||0)-(y.at||0))}))
