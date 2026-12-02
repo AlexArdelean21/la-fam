@@ -23,7 +23,7 @@ service cloud.firestore {
     // Lista grupurilor fiecărui om (pentru schimbat între grupuri)
     match /users/{uid} {
       allow read: if signedIn() && (me() == uid || admin());
-      allow create, update: if signedIn() && me() == uid;
+      allow create, update: if (signedIn() && me() == uid) || admin();
       allow delete: if admin();
     }
 
@@ -51,37 +51,37 @@ service cloud.firestore {
 
       match /profiles/{uid} {
         allow read: if member(g) || admin();
-        allow create, update: if (writer(g) && me() == uid || admin())
+        allow create, update: if admin() || (writer(g) && me() == uid
           && str(request.resource.data.name, 24) && request.resource.data.name.size() >= 2
-          && str(request.resource.data.photo, 150000);
+          && str(request.resource.data.photo, 150000));
         allow delete: if admin();
       }
 
       match /acts/{id} {
         allow read: if member(g) || admin();
-        allow create: if (writer(g) || admin()) && request.resource.data.createdBy == me()
-          && str(request.resource.data.title, 80);
-        allow update: if (writer(g) && resource.data.createdBy == me() || admin())
+        allow create: if admin() || (writer(g) && request.resource.data.createdBy == me()
+          && str(request.resource.data.title, 80));
+        allow update: if admin() || (writer(g) && resource.data.createdBy == me()
           && request.resource.data.createdBy == resource.data.createdBy
-          && str(request.resource.data.title, 80);
+          && str(request.resource.data.title, 80));
         allow delete: if (writer(g) && resource.data.createdBy == me()) || admin();
       }
 
       match /likes/{id} {
         allow read: if member(g) || admin();
-        allow create: if (writer(g) || admin()) && request.resource.data.uid == me() && id == request.resource.data.actId + '__' + me();
+        allow create: if admin() || (writer(g) && request.resource.data.uid == me() && id == request.resource.data.actId + '__' + me());
         allow delete: if (writer(g) && resource.data.uid == me()) || admin();
       }
 
       match /going/{id} {
         allow read: if member(g) || admin();
-        allow create: if (writer(g) || admin()) && request.resource.data.uid == me() && id == request.resource.data.actId + '__' + me();
+        allow create: if admin() || (writer(g) && request.resource.data.uid == me() && id == request.resource.data.actId + '__' + me());
         allow delete: if (writer(g) && resource.data.uid == me()) || admin();
       }
 
       match /comments/{id} {
         allow read: if member(g) || admin();
-        allow create: if (writer(g) || admin()) && request.resource.data.uid == me() && str(request.resource.data.text, 300);
+        allow create: if admin() || (writer(g) && request.resource.data.uid == me() && str(request.resource.data.text, 300));
         allow delete: if (writer(g) && resource.data.uid == me()) || admin();
       }
     }
