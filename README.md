@@ -19,7 +19,7 @@ Intri într-un grup cu parola lui (`joinCodes/{sha256}` → id-ul grupului). Gru
 Link direct către un grup: `https://binebaaa.netlify.app/#id-grup`.
 
 ## Lista săptămânală (`events.json`)
-Un agent programat rulează în fiecare miercuri: caută petreceri pentru weekendul care vine și rescrie complet `events.json` (lista veche dispare).
+Un agent programat rulează în fiecare miercuri: caută petreceri de joi până duminică și rescrie complet `events.json` (lista veche dispare).
 Aplicația citește fișierul la fiecare deschidere; zilele din tab-uri vin din datele evenimentelor, iar tot ce e în trecut e ascuns (și șters din baza de date când intră adminul).
 
 Format:
@@ -35,3 +35,6 @@ Format:
 ```
 - `id`: doar litere mici, cifre și cratimă (3–80 caractere), stabil pentru același eveniment (de el țin like-urile).
 - `date`: AAAA-LL-ZZ. `link`: doar https. `order`: ordinea în listă înainte de like-uri.
+
+## Grupuri fără evenimente comune
+La crearea sau editarea unui grup (Admin → Grupuri) există bifa „Evenimente comune”. Debifată (`defaultEvents: false` în `groups/{id}`), grupul nu vede lista săptămânală și nici evenimentele „pentru toate grupurile”, doar ce adaugă membrii lui (de exemplu un grup de Revelion).

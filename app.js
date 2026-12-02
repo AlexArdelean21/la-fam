@@ -42,7 +42,8 @@ const G=(...p)=>['groups',gid,...p].join('/');
 const gdoc=(...p)=>doc(fs,G(...p));
 const gcol=(...p)=>collection(fs,G(...p));
 const upcoming=a=>typeof a.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&a.date>=TODAY;
-const allActs=()=>[...S.feed.map(a=>({...a,feed:true})),...S.shared.map(a=>({...a,shared:true})),...S.own].filter(upcoming);
+const usesDefaults=()=>!(gid&&groupInfo[gid]&&groupInfo[gid].defaultEvents===false);
+const allActs=()=>[...(usesDefaults()?[...S.feed.map(a=>({...a,feed:true})),...S.shared.map(a=>({...a,shared:true}))]:[]),...S.own].filter(upcoming);
 const dayList=()=>[...new Set(allActs().map(a=>a.date))].sort();
 /* the weekly list written by the Wednesday agent (events.json in the repo) */
 async function loadFeed(){try{const r=await fetch('events.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
@@ -351,7 +352,7 @@ function form(a){const m=$('#modal'),v=k=>esc(a?a[k]||'':'');
     <div><label for="fR">Preț</label><input id="fR" maxlength="30" placeholder="50 lei" value="${v('price')}"></div></div>
     <label for="fX">Detalii</label><textarea id="fX" maxlength="400">${v('desc')}</textarea>
     <label for="fL">Link (https://…)</label><input id="fL" maxlength="300" inputmode="url" value="${v('link')}">
-    ${isAdmin&&!a?'<label class="chk"><input type="checkbox" id="fS"> Pentru toate grupurile</label>':''}
+    ${isAdmin&&!a&&usesDefaults()?'<label class="chk"><input type="checkbox" id="fS"> Pentru toate grupurile (cu evenimente comune)</label>':''}
     <div class="row"><button type="button" class="btn sec" id="fC">Renunță</button><button class="btn" type="submit">Salvează</button></div></form>`;
   m.classList.remove('hide');$('#fT').focus();$('#fC').onclick=closeModal;
   $('#actF').onsubmit=async e=>{e.preventDefault();const title=$('#fT').value.trim();if(!title)return;
@@ -407,6 +408,8 @@ async function groupForm(g){const m=$('#modal'),info=g?groupInfo[g]||{}:{};let p
     <label for="gN">Numele grupului *</label><input id="gN" required maxlength="30" value="${esc(info.name||'')}" placeholder="ex: Colegii de la birou">
     <label for="gT">Titlul mare de pe ecranul de intrare</label><input id="gT" maxlength="30" value="${esc(info.title||'')}" placeholder="ex: Bine baaaa">
     <label for="gP">Parola grupului *</label><input id="gP" required maxlength="40" value="${esc(pass)}" placeholder="o dai doar oamenilor din grup">
+    <label class="chk"><input type="checkbox" id="gDef"${info.defaultEvents===false?'':' checked'}> Evenimente comune (lista săptămânală de petreceri)</label>
+    <p class="who">Debifează pentru un grup cu evenimente doar ale lui, de exemplu Revelion.</p>
     <label>Poza grupului</label><label class="gpick" for="gF2"><span id="gPrev">${photo?'':'Alege o poză'}</span></label><input id="gF2" type="file" accept="image/*" class="hide">
     <p class="err2" id="gErr"></p>
     <div class="row"><button type="button" class="btn sec" id="gC">Renunță</button><button class="btn" type="submit">Salvează</button></div>
@@ -433,14 +436,15 @@ async function groupForm(g){const m=$('#modal'),info=g?groupInfo[g]||{}:{};let p
       const code=await joinCode(np),taken=await getDoc(doc(fs,'joinCodes',code));
       if(taken.exists()&&taken.data().gid!==id)throw new Error('Parola asta e deja folosită de alt grup.');
       const b=writeBatch(fs);
-      b.set(doc(fs,'groups',id),{name,title:title||name,photo:photo||null,updatedAt:Date.now(),...(g?{}:{createdAt:Date.now()})},{merge:true});
+      const defaultEvents=$('#gDef').checked;
+      b.set(doc(fs,'groups',id),{name,title:title||name,photo:photo||null,defaultEvents,updatedAt:Date.now(),...(g?{}:{createdAt:Date.now()})},{merge:true});
       if(pass&&pass.toLowerCase()!==np.toLowerCase())b.delete(doc(fs,'joinCodes',await joinCode(pass)));
       b.set(doc(fs,'joinCodes',code),{gid:id});
       b.set(doc(fs,'groups',id,'private','config'),{pass:np});
       if(!g){b.set(doc(fs,'groups',id,'members',uid),{admin:true,at:Date.now()});b.set(doc(fs,'users',uid),{groups:arrayUnion(id)},{merge:true})}
       await b.commit();
-      groupInfo[id]={...info,name,title:title||name,photo};if(!myGroups.includes(id))myGroups.push(id);
-      toast(g?'Grup salvat.':'Grup creat! Link: '+location.origin+'/#'+id);adminPanel('groups');if(id===gid){brand(gid);chrome()}
+      groupInfo[id]={...info,name,title:title||name,photo,defaultEvents};if(!myGroups.includes(id))myGroups.push(id);
+      toast(g?'Grup salvat.':'Grup creat! Link: '+location.origin+'/#'+id);adminPanel('groups');if(id===gid){brand(gid);chrome();render()}
     }catch(err){console.error(err);btn.disabled=false;$('#gErr').textContent=err.code==='permission-denied'?'Nu ai voie.':err.message}}}
 
 /* ---------- one-time move of the old data into the la-fam group (runs once, by the admin) ---------- */

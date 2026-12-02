@@ -1,10 +1,70 @@
 {
-  "updatedAt": "2026-12-02T13:40:00+02:00",
+  "updatedAt": "2026-12-02T14:40:00+02:00",
   "weekend": {
-    "from": "2026-12-04",
+    "from": "2026-12-03",
     "to": "2026-12-06"
   },
   "events": [
+    {
+      "id": "2026-12-03-interbelic-most-wanted",
+      "date": "2026-12-03",
+      "time": "20:00",
+      "title": "Interbelic: MOST WANTED",
+      "place": "Interbelic, Calea Victoriei 17",
+      "city": "București",
+      "price": "Intrare liberă",
+      "desc": "Joia de la Interbelic, cu intrare liberă. Bun început de weekend pentru cine e liber vineri.",
+      "link": "https://www.livetickets.ro/evenimente/petrecere",
+      "order": 1
+    },
+    {
+      "id": "2026-12-03-apollo111-joi",
+      "date": "2026-12-03",
+      "time": "22:00",
+      "title": "Apollo111 – petrecerea de joi",
+      "place": "Apollo111, Palatul Universul (Ion Brezoianu 23-25)",
+      "city": "București",
+      "price": "",
+      "desc": "Club în subsolul Palatului Universul, deschis joi–sâmbătă 22:00–05:00. Biletul se ia la intrare, verificați prețul de joi.",
+      "link": "https://apollo111.ro/parties/",
+      "order": 2
+    },
+    {
+      "id": "2026-12-03-beraria-h-nicolae-guta",
+      "date": "2026-12-03",
+      "time": "20:45",
+      "title": "Nicolae Guță – concert de ziua lui",
+      "place": "Berăria H",
+      "city": "București",
+      "price": "89–199 lei",
+      "desc": "Guță își face ziua pe scenă la Berăria H. Manele vechi și chef mare, rezervați masă.",
+      "link": "https://www.livetickets.ro/evenimente/beraria-h-1",
+      "order": 3
+    },
+    {
+      "id": "2026-12-03-quantic-subcarpati",
+      "date": "2026-12-03",
+      "time": "18:00",
+      "title": "Sărbătoarea Subcarpați",
+      "place": "Quantic, Șoseaua Grozăvești 82",
+      "city": "București",
+      "price": "",
+      "desc": "Concert Subcarpați, hip-hop cu folclor. Începe devreme, se poate continua în altă parte.",
+      "link": "https://planprogram.ro/eveniment/sarbatoarea-subcarpati-2026-KeMr4kcvOanL7M9hgUyE",
+      "order": 4
+    },
+    {
+      "id": "2026-12-03-expirat-bpressure-skeptical",
+      "date": "2026-12-03",
+      "time": "Seara",
+      "title": "B:pressure pres. Skeptical (UK)",
+      "place": "Expirat Halele Carol",
+      "city": "București",
+      "price": "",
+      "desc": "Seară de drum & bass cu Skeptical din UK. Ora și prețul nu erau afișate, verificați înainte.",
+      "link": "https://www.kudika.ro/articol/art-fun/97244/unde-iesim-in-bucuresti-in-saptamana-30-noiembrie-6-decembrie-2026-programul-evenimentelor-din-capitala.html",
+      "order": 5
+    },
     {
       "id": "2026-12-04-interbelic-love-you-bye",
       "date": "2026-12-04",
@@ -15,7 +75,19 @@
       "price": "Intrare liberă",
       "desc": "Vinerea de la Interbelic, cu intrare liberă. Cocktailuri bune la început, apoi ring de dans până dimineață.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 1
+      "order": 6
+    },
+    {
+      "id": "2026-12-04-la-grande-bellezza-vineri",
+      "date": "2026-12-04",
+      "time": "Seara",
+      "title": "La Grande Bellezza Disco Bar",
+      "place": "La Grande Bellezza, Calea Victoriei",
+      "city": "București",
+      "price": "",
+      "desc": "Disco până târziu, ca în fiecare vineri și sâmbătă. Fără eveniment special anunțat. Merită rezervare.",
+      "link": "https://lagrandebellezza.love/",
+      "order": 7
     },
     {
       "id": "2026-12-04-b52-golden-era-2010s",
@@ -27,7 +99,7 @@
       "price": "35–199 lei",
       "desc": "Hiturile anilor 2010, toate cântate la unison. Ideal dacă vreți ceva fără griji.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 2
+      "order": 8
     },
     {
       "id": "2026-12-04-guesthouse-on-the-block-10-years",
@@ -39,7 +111,7 @@
       "price": "50–75 lei",
       "desc": "Aniversare de 10 ani On The Block. Electronic underground, se merge până dimineață.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 3
+      "order": 9
     },
     {
       "id": "2026-12-04-platforma-wolff-suciu",
@@ -51,7 +123,7 @@
       "price": "50 lei",
       "desc": "Suciu cântă toată noaptea la Wolff. Pentru cei care vor techno/minimal serios.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 4
+      "order": 10
     },
     {
       "id": "2026-12-04-princess-luis-gabriel",
@@ -63,7 +135,7 @@
       "price": "50–100 lei",
       "desc": "Seară de manele cu Luis Gabriel. Faceți rezervare la masă dacă mergeți mai mulți.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 5
+      "order": 11
     },
     {
       "id": "2026-12-04-mono-sad-girl-winter",
@@ -75,7 +147,7 @@
       "price": "40–120 lei",
       "desc": "Petrecere tematică pe Lana Del Rey și Ethel Cain. Public mult feminin, vibe chill-melancolic.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 6
+      "order": 12
     },
     {
       "id": "2026-12-04-njoy-girls-hood-on-tour",
@@ -87,7 +159,7 @@
       "price": "",
       "desc": "Petrecere Girls Hood la nJoy. Prețul nu era afișat, verificați pe link.",
       "link": "https://bucharestevents.ro/evenimente-weekend/",
-      "order": 7
+      "order": 13
     },
     {
       "id": "2026-12-04-balul-bobocilor-ura",
@@ -99,7 +171,7 @@
       "price": "",
       "desc": "Bal de boboci cu show de la Lazy Ed. Mulți studenți, bun de cunoscut lume.",
       "link": "https://bucharestevents.ro/ce-sa-faci-in-bucuresti-in-weekendul-4-6-decembrie/",
-      "order": 8
+      "order": 14
     },
     {
       "id": "2026-12-05-interbelic-sambata",
@@ -111,7 +183,7 @@
       "price": "",
       "desc": "N-am găsit un eveniment special, dar sâmbăta e deschis 21:00–05:00. Seara intrarea e pe ușa din spate.",
       "link": "https://interbelic.ro/",
-      "order": 9
+      "order": 15
     },
     {
       "id": "2026-12-05-la-grande-bellezza",
@@ -123,7 +195,7 @@
       "price": "",
       "desc": "Disco până târziu, ca în fiecare weekend (și vineri). Fără eveniment special anunțat. Merită rezervare.",
       "link": "https://lagrandebellezza.love/",
-      "order": 10
+      "order": 16
     },
     {
       "id": "2026-12-05-guesthouse-16th-anniversary",
@@ -135,7 +207,7 @@
       "price": "50 lei",
       "desc": "Guesthouse face 16 ani: seară mare de aniversare, de obicei se umple bine.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 11
+      "order": 17
     },
     {
       "id": "2026-12-05-metropolitan-circus-kolter",
@@ -147,7 +219,7 @@
       "price": "de la 129 lei",
       "desc": "House cu Kolter la aniversarea de 11 ani. Mai scump, dar e headlinerul serii.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 12
+      "order": 18
     },
     {
       "id": "2026-12-05-platforma-wolff-residency",
@@ -159,7 +231,7 @@
       "price": "50 lei",
       "desc": "A doua seară la Wolff în weekend, cu rezidenții lor. Techno, preț mic.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 13
+      "order": 19
     },
     {
       "id": "2026-12-05-latino-gang",
@@ -171,7 +243,7 @@
       "price": "35–70 lei",
       "desc": "Petrecere latino, bună de dans și de cunoscut lume. Locația exactă e pe pagina de bilete.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 14
+      "order": 20
     },
     {
       "id": "2026-12-05-njoy-pitbull-theme-party",
@@ -183,7 +255,7 @@
       "price": "40–70 lei",
       "desc": "Hituri Pitbull și party commercial toată seara. Garantat se dansează.",
       "link": "https://www.livetickets.ro/",
-      "order": 15
+      "order": 21
     },
     {
       "id": "2026-12-05-beraria-h-azur-nelu-vlad",
@@ -195,7 +267,7 @@
       "price": "59–129 lei",
       "desc": "„Se mărită Mona” live. Bere, mese lungi și cântat cu toții. Faceți rezervare.",
       "link": "https://berariah.ro/",
-      "order": 16
+      "order": 22
     },
     {
       "id": "2026-12-05-quantic-gandul-matei",
@@ -207,7 +279,7 @@
       "price": "",
       "desc": "Concert rock la Quantic, cu o trupă cântată de toată lumea. Bun de început de seară.",
       "link": "https://www.onevent.ro/orase/bucuresti/toate-categoriile/",
-      "order": 17
+      "order": 23
     },
     {
       "id": "2026-12-05-selari-girls-wanna-have-fun",
@@ -219,7 +291,7 @@
       "price": "Intrare liberă",
       "desc": "Petrecere în Centrul Vechi cu intrare liberă. Ușor de combinat cu alte localuri din zonă.",
       "link": "https://www.livetickets.ro/",
-      "order": 18
+      "order": 24
     },
     {
       "id": "2026-12-05-princess-cocos-de-la-calarasi",
@@ -231,7 +303,7 @@
       "price": "50 lei",
       "desc": "Sâmbăta de manele la Princess. Rezervați masă din timp.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 19
+      "order": 25
     },
     {
       "id": "2026-12-06-balul-bobocilor-usamv",
@@ -243,7 +315,7 @@
       "price": "50–70 lei",
       "desc": "Bal de boboci duminică seara. Mulți studenți, atmosferă de petrecere.",
       "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "order": 20
+      "order": 26
     },
     {
       "id": "2026-12-06-targul-de-craciun",
@@ -255,7 +327,7 @@
       "price": "Intrare liberă",
       "desc": "Variantă chill de duminică: vin fiert, mâncare și luminițe. Târgul e deschis până pe 27 decembrie.",
       "link": "https://www.cotidianul.ro/?p=1030371",
-      "order": 21
+      "order": 27
     }
   ]
 }
