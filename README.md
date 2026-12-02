@@ -16,7 +16,7 @@ Admin: ardelean.alex2003@gmail.com, logat cu Google.
 Aplicația are mai multe grupuri, complet separate: membri, profiluri, like-uri, „Merg și eu”, comentarii și activitățile adăugate de oameni stau în `groups/{id}/...`.
 Evenimentele din `acts/` (rădăcină) sunt comune pentru toate grupurile și le scrie doar adminul.
 Intri într-un grup cu parola lui (`joinCodes/{sha256}` → id-ul grupului). Grupuri noi: Admin → Grupuri → + Grup nou.
-Link direct către un grup: `https://la-fam.netlify.app/#id-grup`.
+Link direct către un grup: `https://binebaaa.netlify.app/#id-grup`.
 
 ## Lista săptămânală (`events.json`)
 Un agent programat rulează în fiecare miercuri: caută petreceri pentru weekendul care vine și rescrie complet `events.json` (lista veche dispare).
