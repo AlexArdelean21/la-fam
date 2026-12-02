@@ -21,27 +21,37 @@ const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLoc
 const gprov=new GoogleAuthProvider();gprov.setCustomParameters({prompt:'select_account'});
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DAYS=[
-  {k:'vin',s:'Vin',d:'27',n:'Vineri, 27 nov',date:'2026-11-27'},
-  {k:'sam',s:'Sâm',d:'28',n:'Sâmbătă, 28 nov',date:'2026-11-28'},
-  {k:'dum',s:'Dum',d:'29',n:'Duminică, 29 nov',date:'2026-11-29'},
-  {k:'lun',s:'Lun',d:'30',n:'Luni, 30 nov · Sf. Andrei',date:'2026-11-30'},
-  {k:'mar',s:'Mar',d:'1',n:'Marți, 1 dec · chill',date:'2026-12-01'}];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(new Date());
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function dayInfo(ds){const d=new Date(ds+'T12:00:00');const wd=d.toLocaleDateString('ro-RO',{weekday:'long'});
+  const mon=d.toLocaleDateString('ro-RO',{month:'short'}).replace('.','');
+  return {k:ds,s:cap(wd.slice(0,3)),d:String(d.getDate()),n:cap(wd)+', '+d.getDate()+' '+mon}}
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5h2c.8-1.4 2.3-2.5 4.3-2.5 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let guest=false,joinGuest=false,uid=null,isAdmin=false,photoData=null,started=false,mode='login',editTarget=null,busyAuth=false;
 let gid=null,myGroups=[],groupInfo={};               // current group, groups I belong to, cached group docs
 const unsubs=[];
-const S={profiles:{},shared:[],own:[],likes:[],going:[],comments:[]};
+const S={profiles:{},feed:[],shared:[],own:[],likes:[],going:[],comments:[]};
 const openC=new Set(),busy=new Set();
 const today=new Date().toISOString().slice(0,10);
-let day=ls.get('wb-day')||(DAYS.find(d=>d.date===today)||DAYS[0]).k;
+let day=ls.get('wb-day')||'';let cleaned={};
 
 /* paths inside the current group */
 const G=(...p)=>['groups',gid,...p].join('/');
 const gdoc=(...p)=>doc(fs,G(...p));
 const gcol=(...p)=>collection(fs,G(...p));
-const allActs=()=>[...S.shared.map(a=>({...a,shared:true})),...S.own];
+const upcoming=a=>typeof a.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(a.date)&&a.date>=TODAY;
+const allActs=()=>[...S.feed.map(a=>({...a,feed:true})),...S.shared.map(a=>({...a,shared:true})),...S.own].filter(upcoming);
+const dayList=()=>[...new Set(allActs().map(a=>a.date))].sort();
+/* the weekly list written by the Wednesday agent (events.json in the repo) */
+async function loadFeed(){try{const r=await fetch('events.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+  S.feed=(Array.isArray(j.events)?j.events:[]).filter(e=>e&&typeof e.id==='string'&&/^[a-z0-9-]{3,80}$/.test(e.id)&&typeof e.title==='string'&&upcoming(e))
+    .map(e=>({id:e.id,date:e.date,time:String(e.time||''),title:e.title,place:String(e.place||''),city:String(e.city||''),price:String(e.price||''),desc:String(e.desc||''),link:String(e.link||''),createdAt:e.order||0}));
+  render()}catch(e){console.error(e)}}
+/* old parties go away: the admin's app deletes past events from the database */
+async function cleanupOld(){if(!isAdmin||cleaned[gid])return;cleaned[gid]=true;
+  for(const ref of [collection(fs,'acts'),gcol('acts')]){try{for(const d of (await getDocs(ref)).docs){const x=d.data();if(!upcoming(x))await deleteDoc(d.ref)}}catch(e){console.error(e)}}}
 
 function show(id){for(const s of ['gate','join','onb','msg','app'])$('#'+s).classList.toggle('hide',s!==id)}
 function msg(t,p){$('#msgT').textContent=t;$('#msgP').textContent=p||'';show('msg')}
@@ -250,6 +260,7 @@ function startApp(){show('app');chrome();if(started)return render();started=true
   const sub=(ref,fn)=>unsubs.push(onSnapshot(ref,s=>{if(!s.metadata.fromCache){clearTimeout(stale);$('#stale').classList.add('hide')}fn(s);render()},
     e=>{console.error(e);clearTimeout(stale);$('#stale').classList.remove('hide')}));
   const rows=s=>s.docs.map(d=>({id:d.id,...d.data()}));
+  loadFeed();cleanupOld();
   sub(gcol('profiles'),s=>{S.profiles={};s.forEach(d=>S.profiles[d.id]=d.data())});
   sub(collection(fs,'acts'),s=>{S.shared=rows(s)});
   sub(gcol('acts'),s=>{S.own=rows(s)});
@@ -258,23 +269,25 @@ function startApp(){show('app');chrome();if(started)return render();started=true
   sub(gcol('comments'),s=>{S.comments=rows(s)});
   render();
 }
-function stopApp(){while(unsubs.length)unsubs.pop()();started=false;S.profiles={};S.shared=[];S.own=[];S.likes=[];S.going=[];S.comments=[];openC.clear()}
+function stopApp(){while(unsubs.length)unsubs.pop()();started=false;S.profiles={};S.feed=[];S.shared=[];S.own=[];S.likes=[];S.going=[];S.comments=[];openC.clear()}
 
 /* ---------- render ---------- */
 function render(){
   const me=uid,ACTS=allActs();
   const ids=Object.keys(S.profiles).sort((a,b)=>a===me?-1:b===me?1:(S.profiles[a].at||0)-(S.profiles[b].at||0));
   $('#crew').innerHTML=ids.map(id=>`<button class="${id===me?'me':isAdmin?'other':''}" data-prof="${esc(id)}" aria-label="${id===me?'Editează profilul':esc(prof(id).name)}">${av(id)}<small>${id===me?'Tu':esc(prof(id).name)}</small></button>`).join('');
-  $('#tabs').innerHTML=DAYS.map(d=>{const n=ACTS.filter(a=>a.day===d.k).length;
-    return `<button role="tab" aria-selected="${d.k===day}" data-day="${d.k}">${d.s}<b>${d.d}</b><small>${n} opț.</small></button>`}).join('');
-  const D=DAYS.find(d=>d.k===day)||DAYS[0];$('#dayT').textContent=D.n;
+  const DL=dayList();if(!DL.includes(day))day=DL[0]||'';
+  $('#tabs').innerHTML=DL.map(k=>{const d=dayInfo(k),n=ACTS.filter(a=>a.date===k).length;
+    return `<button role="tab" aria-selected="${k===day}" data-day="${k}">${esc(d.s)}<b>${esc(d.d)}</b><small>${n} opț.</small></button>`}).join('');
+  if(!DL.length){$('#dayT').textContent='Weekendul ăsta';$('#list').innerHTML='<div class="empty">Încă nu sunt petreceri pe listă. Lista nouă vine miercuri, sau adaugă tu ceva.</div>';return}
+  const D=dayInfo(day);$('#dayT').textContent=D.n;
   const cnt=(arr,id)=>arr.filter(x=>x.actId===id);
-  const acts=ACTS.filter(a=>a.day===D.k).map(a=>({...a,L:cnt(S.likes,a.id),G:cnt(S.going,a.id),C:cnt(S.comments,a.id).sort((x,y)=>(x.at||0)-(y.at||0))}))
+  const acts=ACTS.filter(a=>a.date===D.k).map(a=>({...a,L:cnt(S.likes,a.id),G:cnt(S.going,a.id),C:cnt(S.comments,a.id).sort((x,y)=>(x.at||0)-(y.at||0))}))
     .sort((a,b)=>b.L.length-a.L.length||(a.createdAt||0)-(b.createdAt||0));
   if(!acts.length){$('#list').innerHTML='<div class="empty">Nimic pe ziua asta încă. Apasă „+ Adaugă”.</div>';return}
   $('#list').innerHTML=acts.map((a,i)=>{
     const win=i===0&&a.L.length>0,liked=a.L.some(x=>x.uid===me),going=a.G.some(x=>x.uid===me);
-    const mine=a.shared?isAdmin:(a.createdBy===me||isAdmin);
+    const mine=a.feed?false:a.shared?isAdmin:(a.createdBy===me||isAdmin);
     const meta=[a.place,a.price].filter(Boolean).map(esc).join(' · ');
     const link=typeof a.link==='string'&&a.link.startsWith('https://')?`<a href="${esc(a.link)}" target="_blank" rel="noopener">Detalii / bilete</a>`:'';
     const map=a.place?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place+(a.city?' '+a.city:' București'))}" target="_blank" rel="noopener">Hartă</a>`:'';
@@ -332,7 +345,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function form(a){const m=$('#modal'),v=k=>esc(a?a[k]||'':'');
   m.innerHTML=`<form class="sheet" id="actF"><h2>${a?'Editează':'Adaugă ceva'}</h2>
     <label for="fT">Ce facem? *</label><input id="fT" required maxlength="80" value="${v('title')}">
-    <div class="two"><div><label for="fD">Ziua</label><select id="fD">${DAYS.map(d=>`<option value="${d.k}"${(a?a.day:day)===d.k?' selected':''}>${esc(d.n)}</option>`).join('')}</select></div>
+    <div class="two"><div><label for="fD">Data</label><input id="fD" type="date" required min="${TODAY}" value="${esc(a?a.date||'':day||TODAY)}"></div>
     <div><label for="fH">Ora</label><input id="fH" maxlength="12" placeholder="22:00" value="${v('time')}"></div></div>
     <div class="two"><div><label for="fP">Unde</label><input id="fP" maxlength="60" value="${v('place')}"></div>
     <div><label for="fR">Preț</label><input id="fR" maxlength="30" placeholder="50 lei" value="${v('price')}"></div></div>
@@ -343,11 +356,11 @@ function form(a){const m=$('#modal'),v=k=>esc(a?a[k]||'':'');
   m.classList.remove('hide');$('#fT').focus();$('#fC').onclick=closeModal;
   $('#actF').onsubmit=async e=>{e.preventDefault();const title=$('#fT').value.trim();if(!title)return;
     let link=$('#fL').value.trim();if(link&&!link.startsWith('https://'))link=link.startsWith('http://')?'':'https://'+link;
-    const d={title,day:$('#fD').value,time:$('#fH').value.trim(),place:$('#fP').value.trim(),price:$('#fR').value.trim(),desc:$('#fX').value.trim(),link,updatedAt:Date.now()};
+    const date=$('#fD').value;if(!date)return;const d={title,date,time:$('#fH').value.trim(),place:$('#fP').value.trim(),price:$('#fR').value.trim(),desc:$('#fX').value.trim(),link,updatedAt:Date.now()};
     const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
     try{if(a)await updateDoc(actRef(a),d);
       else await addDoc($('#fS')&&$('#fS').checked?collection(fs,'acts'):gcol('acts'),{...d,city:'',createdBy:uid,createdAt:Date.now()});
-      day=d.day;ls.set('wb-day',day);closeModal();render()}catch(err){btn.disabled=false;fail(err)}}}
+      day=d.date;ls.set('wb-day',day);closeModal();render()}catch(err){btn.disabled=false;fail(err)}}}
 function confirmDel(id){const a=allActs().find(x=>x.id===id);if(!a)return;const m=$('#modal');
   m.innerHTML=`<div class="sheet"><h2>Ștergi „${esc(a.title)}”?</h2><p>${a.shared?'Dispare din <b>toate grupurile</b>. ':''}Nu se poate anula.</p>
     <div class="row"><button class="btn sec" id="dN">Nu</button><button class="btn" id="dY">Da, șterge</button></div></div>`;

@@ -17,3 +17,21 @@ Aplicația are mai multe grupuri, complet separate: membri, profiluri, like-uri,
 Evenimentele din `acts/` (rădăcină) sunt comune pentru toate grupurile și le scrie doar adminul.
 Intri într-un grup cu parola lui (`joinCodes/{sha256}` → id-ul grupului). Grupuri noi: Admin → Grupuri → + Grup nou.
 Link direct către un grup: `https://la-fam.netlify.app/#id-grup`.
+
+## Lista săptămânală (`events.json`)
+Un agent programat rulează în fiecare miercuri: caută petreceri pentru weekendul care vine și rescrie complet `events.json` (lista veche dispare).
+Aplicația citește fișierul la fiecare deschidere; zilele din tab-uri vin din datele evenimentelor, iar tot ce e în trecut e ascuns (și șters din baza de date când intră adminul).
+
+Format:
+```json
+{
+  "updatedAt": "2026-12-02T10:00:00+02:00",
+  "weekend": {"from": "2026-12-04", "to": "2026-12-06"},
+  "events": [
+    {"id": "2026-12-04-diurnique-loft", "date": "2026-12-04", "time": "23:00", "title": "...",
+     "place": "LOFT", "city": "București", "price": "50–80 lei", "desc": "...", "link": "https://...", "order": 1}
+  ]
+}
+```
+- `id`: doar litere mici, cifre și cratimă (3–80 caractere), stabil pentru același eveniment (de el țin like-urile).
+- `date`: AAAA-LL-ZZ. `link`: doar https. `order`: ordinea în listă înainte de like-uri.
