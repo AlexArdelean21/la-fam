@@ -27,15 +27,20 @@ const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
 function dayInfo(ds){const d=new Date(ds+'T12:00:00');const wd=d.toLocaleDateString('ro-RO',{weekday:'long'});
   const mon=d.toLocaleDateString('ro-RO',{month:'short'}).replace('.','');
   return {k:ds,s:cap(wd.slice(0,3)),d:String(d.getDate()),n:cap(wd)+', '+d.getDate()+' '+mon}}
+/* music / vibe tags (the weekly agent sets them in events.json; people can pick them when adding) */
+const TAGS={techno:'Techno',house:'House',comercial:'Comercial',latino:'Latino',manele:'Manele',retro:'Retro',rock:'Rock / alt',live:'Live',ieftin:'Ieftin'};
+const cleanTags=t=>Array.isArray(t)?[...new Set(t.filter(x=>typeof x==='string'&&TAGS[x]))]:[];
+const BUBBLE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>';
+const SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>';
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4.5 6.7 4.5c2 0 3.5 1.1 4.3 2.5h2c.8-1.4 2.3-2.5 4.3-2.5 3.6 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let guest=false,joinGuest=false,uid=null,isAdmin=false,photoData=null,started=false,mode='login',editTarget=null,busyAuth=false;
-let gid=null,myGroups=[],groupInfo={};               // current group, groups I belong to, cached group docs
+let gid=null,myGroups=[],groupInfo={},hiddenG=new Set(),peek=false;               // current group, groups I belong to, cached group docs
 const unsubs=[];
 const S={profiles:{},feed:[],shared:[],own:[],likes:[],going:[],comments:[]};
 const openC=new Set(),busy=new Set();
 const today=new Date().toISOString().slice(0,10);
-let day=ls.get('wb-day')||'';let cleaned={};
+let day=ls.get('wb-day')||'';let cleaned={};let tag=ls.get('wb-tag')||'';let loaded={feed:false,own:false};
 
 /* paths inside the current group */
 const G=(...p)=>['groups',gid,...p].join('/');
@@ -49,8 +54,8 @@ const dayList=()=>[...new Set(allActs().map(a=>a.date))].sort();
 const FEED_URLS=['https://raw.githubusercontent.com/AlexArdelean21/la-fam/data/events.json','events.json'];
 async function loadFeed(){try{let r=null;for(const u of FEED_URLS){try{r=await fetch(u+'?'+Date.now(),{cache:'no-store'});if(r.ok)break}catch(e){r=null}}if(!r||!r.ok)return;const j=await r.json();
   S.feed=(Array.isArray(j.events)?j.events:[]).filter(e=>e&&typeof e.id==='string'&&/^[a-z0-9-]{3,80}$/.test(e.id)&&typeof e.title==='string'&&upcoming(e))
-    .map(e=>({id:e.id,date:e.date,time:String(e.time||''),title:e.title,place:String(e.place||''),city:String(e.city||''),price:String(e.price||''),desc:String(e.desc||''),link:String(e.link||''),createdAt:e.order||0}));
-  render()}catch(e){console.error(e)}}
+    .map(e=>({id:e.id,date:e.date,time:String(e.time||''),title:e.title,place:String(e.place||''),city:String(e.city||''),price:String(e.price||''),desc:String(e.desc||''),link:String(e.link||''),tags:cleanTags(e.tags),createdAt:e.order||0}));
+  }catch(e){console.error(e)}finally{loaded.feed=true;render()}}
 /* old parties go away: the admin's app deletes past events from the database */
 async function cleanupOld(){if(!isAdmin||cleaned[gid])return;cleaned[gid]=true;
   for(const ref of [collection(fs,'acts'),gcol('acts')]){try{for(const d of (await getDocs(ref)).docs){const x=d.data();if(!upcoming(x))await deleteDoc(d.ref)}}catch(e){console.error(e)}}}
@@ -91,7 +96,7 @@ const hashGroup=()=>{const h=decodeURIComponent(location.hash.slice(1));return /
 const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>';
 const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
 function curTheme(){const t=document.documentElement.dataset.theme;if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
-function paintTheme(){const d=curTheme()==='dark';$('#themeBtn').innerHTML=(d?SUN:MOON)+(d?'Luminos':'Întunecat')}
+function paintTheme(){const d=curTheme()==='dark';$('#themeBtn').innerHTML=(d?SUN:MOON)+'<span class="tl">'+(d?'Luminos':'Întunecat')+'</span>'}
 {const t=ls.get('wb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}
 paintTheme();
 $('#themeBtn').addEventListener('click',()=>{const t=curTheme()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;ls.set('wb-theme',t);paintTheme()});
@@ -107,6 +112,10 @@ const AUTH_ERR={'auth/invalid-credential':'Utilizator sau parolă greșită.','a
   'auth/credential-already-in-use':'Contul Google e deja legat de alt cont.','auth/provider-already-linked':'Contul e deja legat de Google.',
   'auth/too-many-requests':'Prea multe încercări. Mai încearcă peste un minut.','auth/network-request-failed':'Nu e internet.',
   'auth/unauthorized-domain':'Google nu e încă pornit pentru site. Spune-i lui Alex.','auth/operation-not-allowed':'Metoda asta de logare nu e pornită încă. Spune-i lui Alex.'};
+/* short account description the admin sees under each name */
+const acctLabel=u=>{if(!u)return'';if(u.isAnonymous)return'fără cont (doar pe telefonul lui)';const e=u.providerData.find(p=>p.providerId==='password');const g=u.providerData.find(p=>p.providerId==='google.com');
+  return [e?'@'+e.email.split('@')[0]:'',g?g.email:''].filter(Boolean).join(' · ')};
+const visibleGroups=()=>myGroups.filter(g=>!hiddenG.has(g));
 const authMsg=e=>{console.error(e);return e&&e.code in AUTH_ERR?AUTH_ERR[e.code]:'N-a mers, mai încearcă.'};
 function setMode(m){mode=m;for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-selected',b.dataset.mode===m);
   $('#gp').classList.toggle('hide',m!=='signup'||!!(auth.currentUser&&auth.currentUser.isAnonymous));$('#gateBtn').textContent=m==='signup'?'Fă-mi cont':'Intră';
@@ -175,14 +184,18 @@ async function route(u){
     if(isAdmin)await migrateIfNeeded();
     const us=await getDoc(doc(fs,'users',uid));
     myGroups=us.exists()&&Array.isArray(us.data().groups)?[...us.data().groups]:[];
+    hiddenG=new Set(isAdmin&&us.exists()&&Array.isArray(us.data().hidden)?us.data().hidden:[]);
+    setDoc(doc(fs,'users',uid),{label:acctLabel(u),seen:Date.now()},{merge:true}).catch(e=>console.error(e));
     if(isAdmin){try{const all=await getDocs(collection(fs,'groups'));all.forEach(d=>{groupInfo[d.id]=d.data();if(!myGroups.includes(d.id))myGroups.push(d.id)})}catch(e){console.error(e)}}
     if(!myGroups.length)return showJoin();
-    const want=hashGroup(),saved=ls.get('wb-group');
-    await enterGroup(myGroups.includes(want)?want:myGroups.includes(saved)?saved:myGroups[0]);
+    const want=hashGroup(),saved=ls.get('wb-group'),vis=visibleGroups();
+    await enterGroup(myGroups.includes(want)?want:vis.includes(saved)?saved:vis[0]||myGroups[0]);
   }catch(e){console.error(e);showJoin()}
 }
 async function enterGroup(g){
   stopApp();gid=g;ls.set('wb-group',g);await loadGroup(g);brand(g);
+  peek=isAdmin&&hiddenG.has(g);
+  if(peek){guest=true;return startApp()}
   let m=await getDoc(gdoc('members',uid));
   if(!m.exists()){
     if(!isAdmin){myGroups=myGroups.filter(x=>x!==g);return myGroups.length?enterGroup(myGroups[0]):showJoin()}
@@ -254,8 +267,8 @@ function confirmDelAccount(t){const p=prof(t),m=$('#modal');
     delete S.profiles[t];toast('Gata.');startApp()}catch(e){fail(e)}}}
 
 /* ---------- live data (current group + shared events) ---------- */
-function chrome(){$('#ro').classList.toggle('hide',!guest);$('#addBtn').classList.toggle('hide',guest);
-  $('#profBtn').classList.toggle('hide',guest);$('#signupBtn').classList.toggle('hide',!guest);$('#adminBtn').classList.toggle('hide',!isAdmin);
+function chrome(){$('#ro').classList.toggle('hide',!guest||peek);$('#peek').classList.toggle('hide',!peek);$('#addBtn').classList.toggle('hide',guest);
+  $('#profBtn').classList.toggle('hide',guest);$('#signupBtn').classList.toggle('hide',!guest||peek);$('#adminBtn').classList.toggle('hide',!isAdmin);
   $('#grpBtn').textContent=(groupInfo[gid]&&groupInfo[gid].name||gid)+' ▾'}
 function startApp(){show('app');chrome();if(started)return render();started=true;
   const stale=setTimeout(()=>$('#stale').classList.remove('hide'),10000);
@@ -265,13 +278,13 @@ function startApp(){show('app');chrome();if(started)return render();started=true
   loadFeed();cleanupOld();
   sub(gcol('profiles'),s=>{S.profiles={};s.forEach(d=>S.profiles[d.id]=d.data())});
   sub(collection(fs,'acts'),s=>{S.shared=rows(s)});
-  sub(gcol('acts'),s=>{S.own=rows(s)});
+  sub(gcol('acts'),s=>{S.own=rows(s);loaded.own=true});
   sub(gcol('likes'),s=>{S.likes=rows(s)});
   sub(gcol('going'),s=>{S.going=rows(s)});
   sub(gcol('comments'),s=>{S.comments=rows(s)});
   render();
 }
-function stopApp(){while(unsubs.length)unsubs.pop()();started=false;S.profiles={};S.feed=[];S.shared=[];S.own=[];S.likes=[];S.going=[];S.comments=[];openC.clear()}
+function stopApp(){while(unsubs.length)unsubs.pop()();started=false;loaded={feed:false,own:false};S.profiles={};S.feed=[];S.shared=[];S.own=[];S.likes=[];S.going=[];S.comments=[];openC.clear()}
 
 /* ---------- render ---------- */
 function render(){
@@ -281,31 +294,40 @@ function render(){
   const DL=dayList();if(!DL.includes(day))day=DL[0]||'';
   $('#tabs').innerHTML=DL.map(k=>{const d=dayInfo(k),n=ACTS.filter(a=>a.date===k).length;
     return `<button role="tab" aria-selected="${k===day}" data-day="${k}">${esc(d.s)}<b>${esc(d.d)}</b><small>${n} opț.</small></button>`}).join('');
-  if(!DL.length){$('#dayT').textContent='Weekendul ăsta';$('#list').innerHTML='<div class="empty">'+(usesDefaults()?'Încă nu sunt petreceri pe listă. Lista nouă vine miercuri, sau adaugă tu ceva.':'Încă nu sunt evenimente aici. Adaugă tu ceva.')+'</div>';return}
+  if(!DL.length&&!(loaded.own&&(loaded.feed||!usesDefaults()))){$('#dayT').textContent='Se încarcă…';$('#chips').classList.add('hide');$('#list').innerHTML='<div class="empty">Aduc petrecerile…</div>';return}
+  if(!DL.length){$('#chips').classList.add('hide');$('#dayT').textContent='Weekendul ăsta';$('#list').innerHTML='<div class="empty">'+(usesDefaults()?'Încă nu sunt petreceri pe listă. Lista nouă vine miercuri, sau adaugă tu ceva.':'Încă nu sunt evenimente aici. Adaugă tu ceva.')+'</div>';return}
   const D=dayInfo(day);$('#dayT').textContent=D.n;
   const cnt=(arr,id)=>arr.filter(x=>x.actId===id);
-  const acts=ACTS.filter(a=>a.date===D.k).map(a=>({...a,L:cnt(S.likes,a.id),G:cnt(S.going,a.id),C:cnt(S.comments,a.id).sort((x,y)=>(x.at||0)-(y.at||0))}))
+  const dayActs=ACTS.filter(a=>a.date===D.k),present=Object.keys(TAGS).filter(t=>dayActs.some(a=>cleanTags(a.tags).includes(t)));
+  if(tag&&!present.includes(tag))tag='';
+  $('#chips').classList.toggle('hide',present.length<2);
+  $('#chips').innerHTML=present.length<2?'':`<button type="button" data-tag="" aria-pressed="${!tag}">Toate</button>`+present.map(t=>`<button type="button" data-tag="${t}" aria-pressed="${tag===t}">${esc(TAGS[t])}</button>`).join('');
+  const acts=dayActs.filter(a=>!tag||cleanTags(a.tags).includes(tag)).map(a=>({...a,L:cnt(S.likes,a.id),G:cnt(S.going,a.id),C:cnt(S.comments,a.id).sort((x,y)=>(x.at||0)-(y.at||0))}))
     .sort((a,b)=>b.L.length-a.L.length||(a.createdAt||0)-(b.createdAt||0));
-  if(!acts.length){$('#list').innerHTML='<div class="empty">Nimic pe ziua asta încă. Apasă „+ Adaugă”.</div>';return}
+  if(!acts.length){$('#list').innerHTML=tag?'<div class="empty">Nimic cu filtrul ăsta azi.</div>':'<div class="empty">Nimic pe ziua asta încă. Apasă „+ Adaugă”.</div>';return}
   $('#list').innerHTML=acts.map((a,i)=>{
     const win=i===0&&a.L.length>0,liked=a.L.some(x=>x.uid===me),going=a.G.some(x=>x.uid===me);
     const mine=a.feed?false:a.shared?isAdmin:(a.createdBy===me||isAdmin);
     const meta=[a.place,a.price].filter(Boolean).map(esc).join(' · ');
     const link=typeof a.link==='string'&&a.link.startsWith('https://')?`<a href="${esc(a.link)}" target="_blank" rel="noopener">Detalii / bilete</a>`:'';
-    const map=a.place?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.place+(a.city?' '+a.city:' București'))}" target="_blank" rel="noopener">Hartă</a>`:'';
+    const where=String(a.addr||a.place||'').trim();
+    const map=where?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where+(a.city?' '+a.city:' București'))}" target="_blank" rel="noopener">Hartă</a>`:'';
+    const share=`<button type="button" class="sh" data-a="share" data-id="${esc(a.id)}">${SHARE}Trimite</button>`;
+    const tl=cleanTags(a.tags);
     const goingNames=a.G.map(x=>prof(x.uid).name||'Cineva');
     return `<article class="tk${win?' win':''}">
-      <div class="tm${(a.time||'').length>6?' long':''}">${esc(a.time||'—')}</div>
+      <div class="tm${(a.time||'').length>6?' long':''}${a.time?'':' none'}">${esc(a.time||'—')}</div>
       <div class="bd">
         ${win?'<span class="badge">Favorita zilei</span>':''}
         <h3>${esc(a.title)}</h3>
         ${meta?`<p class="meta">${meta}</p>`:''}
         ${a.desc?`<p class="desc">${esc(a.desc)}</p>`:''}
-        ${link||map?`<div class="lnk">${link}${map}</div>`:''}
+        ${tl.length?`<div class="tagl">${tl.map(t=>`<span>${esc(TAGS[t])}</span>`).join('')}</div>`:''}
+        <div class="lnk">${link}${map}${share}</div>
         <div class="acts">
           <button class="pill${liked?' on':''}" data-a="like" data-id="${esc(a.id)}" aria-pressed="${liked}"${guest?' disabled':''}>${HEART}${a.L.length}</button>
           <button class="pill${going?' on':''}" data-a="go" data-id="${esc(a.id)}" aria-pressed="${going}"${guest?' disabled':''}>Merg și eu${a.G.length?' · '+a.G.length:''}</button>
-          <button class="pill" data-a="cm" data-id="${esc(a.id)}" aria-expanded="${openC.has(a.id)}">Comentarii${a.C.length?' · '+a.C.length:''}</button>
+          <button class="pill" data-a="cm" data-id="${esc(a.id)}" aria-expanded="${openC.has(a.id)}" aria-label="Comentarii">${BUBBLE}<span class="pl">Comentarii</span>${a.C.length?'<span class="pl"> ·</span> '+a.C.length:''}</button>
           ${a.G.length?`<span class="stack">${a.G.slice(0,6).map(x=>av(x.uid)).join('')}</span>`:''}
         </div>
         ${a.G.length?`<div class="who">Merg: ${goingNames.map(esc).join(', ')}</div>`:''}
@@ -335,7 +357,16 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
   else if(a==='cm'){openC.has(id)?openC.delete(id):openC.add(id);render()}
   else if(a==='edit')form(allActs().find(x=>x.id===id));
   else if(a==='del')confirmDel(id);
-  else if(a==='delc')deleteDoc(gdoc('comments',id)).catch(fail)});
+  else if(a==='delc')deleteDoc(gdoc('comments',id)).catch(fail)
+  else if(a==='share')shareAct(allActs().find(x=>x.id===id))});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;tag=b.dataset.tag;ls.set('wb-tag',tag);render()});
+$('#rejoinBtn').addEventListener('click',async()=>{try{hiddenG.delete(gid);await setDoc(doc(fs,'users',uid),{hidden:arrayRemove(gid)},{merge:true});enterGroup(gid)}catch(e){fail(e)}});
+/* share one party: the phone's own share sheet (WhatsApp, Instagram…), or WhatsApp directly on desktop */
+async function shareAct(a){if(!a)return;const D=dayInfo(a.date);
+  const line=[D.n,a.time,a.place].filter(Boolean).join(' · ');
+  const text=`🎉 ${a.title}\n${line}${a.price?'\n💸 '+a.price:''}${a.link?'\n'+a.link:''}\n\nVotează în app: ${location.origin}/#${gid}`;
+  if(navigator.share){try{await navigator.share({title:a.title,text});return}catch(e){if(e&&e.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
 $('#list').addEventListener('submit',async e=>{e.preventDefault();const f=e.target.closest('.cf');if(!f)return;
   const inp=f.querySelector('input'),text=inp.value.trim().slice(0,300);if(!text)return;inp.disabled=true;
   try{await addDoc(gcol('comments'),{actId:f.dataset.id,uid,text,at:Date.now()});inp.value=''}catch(err){fail(err)}
@@ -348,9 +379,11 @@ function form(a){const m=$('#modal'),v=k=>esc(a?a[k]||'':'');
   m.innerHTML=`<form class="sheet" id="actF"><h2>${a?'Editează':'Adaugă ceva'}</h2>
     <label for="fT">Ce facem? *</label><input id="fT" required maxlength="80" value="${v('title')}">
     <div class="two"><div><label for="fD">Data</label><input id="fD" type="date" required min="${TODAY}" value="${esc(a?a.date||'':day||TODAY)}"></div>
-    <div><label for="fH">Ora</label><input id="fH" maxlength="12" placeholder="22:00" value="${v('time')}"></div></div>
-    <div class="two"><div><label for="fP">Unde</label><input id="fP" maxlength="60" value="${v('place')}"></div>
+    <div><label for="fH">Ora</label>${!a||!a.time||/^\d\d:\d\d$/.test(a.time)?`<input id="fH" type="time" step="300" value="${v('time')}">`:`<input id="fH" maxlength="12" placeholder="22:00" value="${v('time')}">`}</div></div>
+    <div class="two"><div><label for="fP">Unde</label><input id="fP" maxlength="60" placeholder="ex: Gaia" value="${v('place')}"></div>
     <div><label for="fR">Preț</label><input id="fR" maxlength="30" placeholder="50 lei" value="${v('price')}"></div></div>
+    <label for="fA">Adresa (opțional, pentru hartă)</label><input id="fA" maxlength="100" placeholder="ex: Calea Victoriei 17" value="${v('addr')}">
+    <label>Ce muzică / vibe</label><div class="tagpick">${Object.keys(TAGS).map(t=>`<label><input type="checkbox" value="${t}"${a&&cleanTags(a.tags).includes(t)?' checked':''}>${esc(TAGS[t])}</label>`).join('')}</div>
     <label for="fX">Detalii</label><textarea id="fX" maxlength="400">${v('desc')}</textarea>
     <label for="fL">Link (https://…)</label><input id="fL" maxlength="300" inputmode="url" value="${v('link')}">
     ${isAdmin&&!a&&usesDefaults()?'<label class="chk"><input type="checkbox" id="fS"> Pentru toate grupurile (cu evenimente comune)</label>':''}
@@ -358,7 +391,7 @@ function form(a){const m=$('#modal'),v=k=>esc(a?a[k]||'':'');
   m.classList.remove('hide');$('#fT').focus();$('#fC').onclick=closeModal;
   $('#actF').onsubmit=async e=>{e.preventDefault();const title=$('#fT').value.trim();if(!title)return;
     let link=$('#fL').value.trim();if(link&&!link.startsWith('https://'))link=link.startsWith('http://')?'':'https://'+link;
-    const date=$('#fD').value;if(!date)return;const d={title,date,time:$('#fH').value.trim(),place:$('#fP').value.trim(),price:$('#fR').value.trim(),desc:$('#fX').value.trim(),link,updatedAt:Date.now()};
+    const date=$('#fD').value;if(!date)return;const d={title,date,time:$('#fH').value.trim(),place:$('#fP').value.trim(),price:$('#fR').value.trim(),desc:$('#fX').value.trim(),link,addr:$('#fA').value.trim(),tags:[...document.querySelectorAll('.tagpick input:checked')].map(x=>x.value),updatedAt:Date.now()};
     const btn=e.target.querySelector('[type=submit]');btn.disabled=true;
     try{if(a)await updateDoc(actRef(a),d);
       else await addDoc($('#fS')&&$('#fS').checked?collection(fs,'acts'):gcol('acts'),{...d,city:'',createdBy:uid,createdAt:Date.now()});
@@ -371,27 +404,43 @@ function confirmDel(id){const a=allActs().find(x=>x.id===id);if(!a)return;const 
 
 /* ---------- group switcher ---------- */
 async function groupSwitcher(){const m=$('#modal');
-  for(const g of myGroups)await loadGroup(g);
-  m.innerHTML=`<div class="sheet"><h2>Grupurile tale</h2><ul class="alist">${myGroups.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(groupInfo[g].photo)?groupInfo[g].photo:'party.jpg')}')"></span><span class="nm">${esc(groupInfo[g].name||g)}${g===gid?' <small>acum aici</small>':''}</span>${g===gid?'':`<button data-go="${esc(g)}">Intră</button>`}</li>`).join('')}</ul>
+  const list=isAdmin?visibleGroups():myGroups;
+  for(const g of list)await loadGroup(g);
+  m.innerHTML=`<div class="sheet"><h2>Grupurile tale</h2><ul class="alist">${list.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(groupInfo[g].photo)?groupInfo[g].photo:'party.jpg')}')"></span><span class="nm">${esc(groupInfo[g].name||g)}${g===gid?' <small>acum aici</small>':''}</span>${g===gid?(isAdmin?`<button data-leave="${esc(g)}">Ieși din grup</button>`:''):`<button data-go="${esc(g)}">Intră</button>`}</li>`).join('')||'<li class="who">Nu ești în niciun grup acum. Le găsești pe toate în Admin → Grupuri.</li>'}</ul>
+    ${isAdmin&&hiddenG.size?`<p class="who">Grupurile din care ai ieșit le vezi în Admin → Grupuri.</p>`:''}
     <form id="moreF" class="cf" style="margin-top:14px"><input id="moreP" type="password" placeholder="Parola altui grup" aria-label="Parola altui grup"><button type="submit">Intră</button></form>
     <p class="err2" id="moreErr"></p>
     <div class="row"><button class="btn sec" id="sC">Închide</button></div></div>`;
   m.classList.remove('hide');$('#sC').onclick=closeModal;
-  m.querySelector('.alist').onclick=e=>{const b=e.target.closest('[data-go]');if(b){closeModal();enterGroup(b.dataset.go)}};
+  m.querySelector('.alist').onclick=e=>{const b=e.target.closest('[data-go]');if(b){closeModal();enterGroup(b.dataset.go)}
+    const l=e.target.closest('[data-leave]');if(l)confirmLeave(l.dataset.leave)};
   $('#moreF').onsubmit=async e=>{e.preventDefault();const p=$('#moreP').value.trim();if(!p)return;
     try{const g=await joinWithPassword(p,!!(auth.currentUser&&auth.currentUser.isAnonymous));if(!myGroups.includes(g))myGroups.push(g);closeModal();enterGroup(g)}
     catch(err){$('#moreErr').textContent='Parola grupului e greșită.'}}}
+
+/* admin leaves a group: their profile and votes disappear from it, but it stays in Admin → Grupuri to peek or rejoin */
+function confirmLeave(g){const m=$('#modal'),name=groupInfo[g]&&groupInfo[g].name||g;
+  m.innerHTML=`<div class="sheet"><h2>Ieși din „${esc(name)}”?</h2><p>Nu mai apari printre oamenii din grup, iar like-urile, „Merg și eu” și comentariile tale de acolo dispar. Grupul nu se șterge: îl vezi în continuare în Admin → Grupuri și poți intra oricând.</p>
+    <div class="row"><button class="btn sec" id="dN">Nu</button><button class="btn" id="dY">Da, ies</button></div></div>`;
+  m.classList.remove('hide');$('#dN').onclick=closeModal;
+  $('#dY').onclick=async()=>{closeModal();try{
+    for(const col of ['likes','going','comments'])for(const d of (await getDocs(collection(fs,'groups',g,col))).docs)if(d.data().uid===uid)await deleteDoc(d.ref);
+    await deleteDoc(doc(fs,'groups',g,'profiles',uid));await deleteDoc(doc(fs,'groups',g,'members',uid));
+    await setDoc(doc(fs,'users',uid),{hidden:arrayUnion(g)},{merge:true});hiddenG.add(g);
+    toast('Ai ieșit din '+name+'. Îl găsești în Admin → Grupuri.');
+    const vis=visibleGroups();await enterGroup(vis[0]||g)}catch(e){fail(e)}}}
 
 /* ---------- admin: people in this group + all groups ---------- */
 async function adminPanel(tab){const m=$('#modal');
   const tabs=`<div class="seg seg2"><button type="button" data-t="people" aria-selected="${tab==='people'}">Oameni</button><button type="button" data-t="groups" aria-selected="${tab==='groups'}">Grupuri</button></div>`;
   if(tab==='people'){
     const ids=Object.keys(S.profiles).sort((a,b)=>(S.profiles[a].name||'').localeCompare(S.profiles[b].name||''));
-    m.innerHTML=`<div class="sheet">${tabs}<h2>${esc(groupInfo[gid].name||gid)}: ${ids.length} oameni</h2><p class="who">Schimbă nume și poze sau scoate pe cineva din grupul ăsta.</p><ul class="alist">${ids.map(id=>`<li>${av(id)}<span class="nm">${esc(prof(id).name)}${id===uid?' (tu)':''}<small>…${esc(id.slice(-6))}</small></span><button data-ae="${esc(id)}">Editează</button>${id===uid?'':`<button class="del" data-ad="${esc(id)}">Scoate</button>`}</li>`).join('')}</ul>
+    const lab={};await Promise.all(ids.map(async id=>{try{const u=await getDoc(doc(fs,'users',id));lab[id]=u.exists()&&u.data().label||''}catch(e){}}));
+    m.innerHTML=`<div class="sheet">${tabs}<h2>${esc(groupInfo[gid].name||gid)}: ${ids.length} oameni</h2><p class="who">Schimbă nume și poze sau scoate pe cineva din grupul ăsta.</p><ul class="alist">${ids.map(id=>`<li>${av(id)}<span class="nm">${esc(prof(id).name)}${id===uid?' (tu)':''}<small>${esc(lab[id]||'n-a mai intrat de la update')}</small></span><button data-ae="${esc(id)}">Editează</button>${id===uid?'':`<button class="del" data-ad="${esc(id)}">Scoate</button>`}</li>`).join('')}</ul>
       <div class="row"><button class="btn sec" id="aC">Închide</button></div></div>`;
   }else{
     let all=[];try{const s=await getDocs(collection(fs,'groups'));all=s.docs.map(d=>{groupInfo[d.id]=d.data();return{id:d.id,...d.data()}})}catch(e){fail(e)}
-    m.innerHTML=`<div class="sheet">${tabs}<h2>Grupuri (${all.length})</h2><ul class="alist">${all.map(g=>`<li><span class="gimg" style="background-image:url('${esc(okImg(g.photo)?g.photo:'party.jpg')}')"></span><span class="nm">${esc(g.name||g.id)}<small>${esc(location.origin+'/#'+g.id)}</small></span><button data-cp="${esc(g.id)}">Link</button><button data-ge="${esc(g.id)}">Editează</button></li>`).join('')}</ul>
+    m.innerHTML=`<div class="sheet">${tabs}<h2>Grupuri (${all.length})</h2><p class="who">Apasă pe un grup ca să intri în el.</p><ul class="alist">${all.map(g=>`<li><button class="gopen" data-go="${esc(g.id)}" aria-label="Intră în ${esc(g.name||g.id)}"><span class="gimg" style="background-image:url('${esc(okImg(g.photo)?g.photo:'party.jpg')}')"></span><span class="nm">${esc(g.name||g.id)}<small>${g.id===gid?'acum aici · ':hiddenG.has(g.id)?'ai ieșit · ':''}#${esc(g.id)}</small></span></button><button data-cp="${esc(g.id)}">Link</button><button data-ge="${esc(g.id)}">Editează</button></li>`).join('')}</ul>
       <div class="row"><button class="btn sec" id="aC">Închide</button><button class="btn" id="aN">+ Grup nou</button></div></div>`;
     $('#aN').onclick=()=>groupForm(null);
   }
@@ -401,6 +450,7 @@ async function adminPanel(tab){const m=$('#modal');
     if(b.dataset.ae){closeModal();openOnboarding(b.dataset.ae)}
     else if(b.dataset.ad)confirmDelAccount(b.dataset.ad)
     else if(b.dataset.ge)groupForm(b.dataset.ge)
+    else if(b.dataset.go){closeModal();enterGroup(b.dataset.go)}
     else if(b.dataset.cp){const url=location.origin+'/#'+b.dataset.cp;try{await navigator.clipboard.writeText(url);toast('Link copiat: '+url)}catch(err){toast(url)}}}}
 async function groupForm(g){const m=$('#modal'),info=g?groupInfo[g]||{}:{};let pass='';
   if(g){try{const c=await getDoc(doc(fs,'groups',g,'private','config'));pass=c.exists()?c.data().pass||'':''}catch(e){}}

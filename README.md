@@ -43,3 +43,11 @@ La crearea sau editarea unui grup (Admin → Grupuri) există bifa „Evenimente
 ## Unde stă lista săptămânală
 
 `events.json` se citește de pe ramura `data` (raw.githubusercontent.com), deci agentul de miercuri împinge acolo și Netlify nu face deploy. Copia din `main` e doar rezervă.
+
+## Dec 2026: telefon, filtre, share, PWA
+- Petrecerile pot avea `tags` (techno, house, comercial, latino, manele, retro, rock, live, ieftin). Agentul le pune în `events.json`, oamenii le aleg când adaugă ceva; în app apar ca filtre pe zi.
+- `addr` (opțional) = adresa pentru butonul Hartă.
+- „Trimite” deschide meniul de share al telefonului (WhatsApp etc.).
+- Adminul poate ieși dintr-un grup (`users/{uid}.hidden`): nu mai apare acolo, dar îl vede în Admin → Grupuri și poate intra „doar să se uite” sau înapoi în grup.
+- `users/{uid}.label` = utilizatorul sau Google-ul fiecăruia, ca adminul să-i deosebească.
+- `manifest.webmanifest` + `icon-*.png`: aplicația se poate pune pe ecranul telefonului.
