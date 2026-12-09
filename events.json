@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:05:00+02:00",
+  "updatedAt": "2026-12-09T10:37:15+02:00",
   "weekend": {
     "from": "2026-12-10",
     "to": "2026-12-13"
@@ -162,6 +162,18 @@
       "order": 8
     },
     {
+      "id": "2026-12-12-adam-port-keinemusik-x-gaia",
+      "date": "2026-12-12",
+      "time": "20:00",
+      "title": "Adam Port (Keinemusik) x GAIA",
+      "place": "Romexpo – Hala B1",
+      "city": "București",
+      "price": "225 lei+",
+      "desc": "Seara mare a weekendului: Adam Port cântă 360°, în mijlocul publicului, la aniversarea Gaia. No phone policy, se termină pe la 02:00. Fazele ieftine s-au epuizat.",
+      "link": "https://www.livetickets.ro/bilete/adam-port-keinemusik-x-gaia",
+      "order": 1
+    },
+    {
       "id": "2026-12-12-interbelic-sambata-seara",
       "date": "2026-12-12",
       "time": "21:00",
@@ -171,7 +183,7 @@
       "price": "",
       "desc": "Sâmbăta la Interbelic, cu dans până dimineață.",
       "link": "https://interbelic.ro/",
-      "order": 1
+      "order": 2
     },
     {
       "id": "2026-12-12-la-grande-bellezza-disco-bar",
@@ -183,7 +195,7 @@
       "price": "",
       "desc": "Disco de sâmbătă la Grande Bellezza. Rezervarea ajută.",
       "link": "https://lagrandebellezza.love/",
-      "order": 2
+      "order": 3
     },
     {
       "id": "2026-12-12-pw-x-electro-circus-sbri-devesa-jokey",
@@ -195,7 +207,7 @@
       "price": "",
       "desc": "Electro Circus vine la Platforma Wolff cu Sbri, Devesa și Jokey!.",
       "link": "https://zilesinopti.ro/evenimente/pw-x-electro-circus-sbri-devesa-jokey/",
-      "order": 3
+      "order": 4
     },
     {
       "id": "2026-12-12-dirty-disco-w-eugen-radescu-dj-always-tired-de",
@@ -207,7 +219,7 @@
       "price": "",
       "desc": "Dirty Disco cu Eugen Rădescu, plus dj always tired din Germania. Disco și house până dimineață.",
       "link": "https://zilesinopti.ro/evenimente/dirty-disco-w-eugen-radescu-6/",
-      "order": 4
+      "order": 5
     },
     {
       "id": "2026-12-12-back-to-the-future-80-s-90-s-party",
@@ -219,7 +231,7 @@
       "price": "",
       "desc": "Hituri din anii '80 și '90 la B52, până la 5.",
       "link": "https://www.clubb52.ro/eveniment/back-to-the-future-80s-90s-party-24/",
-      "order": 5
+      "order": 6
     },
     {
       "id": "2026-12-12-balkanique-worldwide-party-christmas-edition",
@@ -231,7 +243,7 @@
       "price": "",
       "desc": "Petrecere cu muzică balcanică, ediție de Crăciun. Biletele sunt aproape epuizate.",
       "link": "https://www.iabilet.ro/bilete-balkanique-worldwide-party-o-christmas-edition-135739/",
-      "order": 6
+      "order": 7
     },
     {
       "id": "2026-12-12-emo-reunion-3-years-anniversary",
@@ -243,7 +255,7 @@
       "price": "de la 85 lei",
       "desc": "Emo Reunion face 3 ani, cu Enigma Otiliei și Tourist-182 live.",
       "link": "https://www.iconcert.ro/event/emo-reunion-quantic-bucuresti-2026",
-      "order": 7
+      "order": 8
     },
     {
       "id": "2026-12-12-raw-crackle-christmas-party-raw-afterparty",
@@ -255,7 +267,7 @@
       "price": "",
       "desc": "Petrecere de Crăciun cu afterparty la nJoy.",
       "link": "https://zilesinopti.ro/evenimente/raw-crackle-christmas-party-raw-afterparty/",
-      "order": 8
+      "order": 9
     },
     {
       "id": "2026-12-13-all-you-can-party-fiesta-espana",
