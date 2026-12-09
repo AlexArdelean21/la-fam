@@ -15,7 +15,10 @@
       "price": "",
       "desc": "Joia la Interbelic, cocktailuri și muzică până târziu. Programul exact apare pe Instagram-ul lor.",
       "link": "https://interbelic.ro/",
-      "order": 1
+      "order": 1,
+      "tags": [
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-10-apollo111-petrecerea-de-joi",
@@ -27,7 +30,10 @@
       "price": "",
       "desc": "Joia la Apollo, cu prețuri mai mici decât în weekend. Biletul se ia la intrare.",
       "link": "https://apollo111.ro/parties/",
-      "order": 2
+      "order": 2,
+      "tags": [
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-10-popcorn-party-hituri-20052015",
@@ -39,7 +45,12 @@
       "price": "de la 30 lei",
       "desc": "Noapte de hituri din 2005–2015 în Centrul Vechi, până la 5 dimineața.",
       "link": "https://oazis.app/en/event/popcorn-hits-2005-2015",
-      "order": 3
+      "order": 3,
+      "tags": [
+        "retro",
+        "comercial",
+        "ieftin"
+      ]
     },
     {
       "id": "2026-12-10-ctrl-x-aim-wall-invite-low-freq",
@@ -51,7 +62,10 @@
       "price": "",
       "desc": "Seară electronică la Control, bună pentru cine vrea ceva mai underground joi.",
       "link": "https://www.onevent.ro/evenimente/ctrl-x-aimwall-invite-low-freq/",
-      "order": 4
+      "order": 4,
+      "tags": [
+        "techno"
+      ]
     },
     {
       "id": "2026-12-10-long-live-el-dictador-17-ani",
@@ -63,7 +77,10 @@
       "price": "",
       "desc": "Barul din Lipscani își serbează 17 ani cu petrecere mare.",
       "link": "https://www.onevent.ro/orase/bucuresti/music-party/",
-      "order": 5
+      "order": 5,
+      "tags": [
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-11-interbelic-vineri-seara",
@@ -75,7 +92,10 @@
       "price": "",
       "desc": "Vinerea la Interbelic: întâi cocktailuri, apoi dans până dimineață.",
       "link": "https://interbelic.ro/",
-      "order": 1
+      "order": 1,
+      "tags": [
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-11-la-grande-bellezza-disco-bar",
@@ -87,7 +107,11 @@
       "price": "",
       "desc": "Seară obișnuită de disco la Grande Bellezza. Rezervați masă din timp.",
       "link": "https://lagrandebellezza.love/",
-      "order": 2
+      "order": 2,
+      "tags": [
+        "retro",
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-11-keep-comin-x-borgore",
@@ -99,7 +123,10 @@
       "price": "de la 52 lei",
       "desc": "Borgore vine la Guesthouse, dubstep și bass greu toată noaptea.",
       "link": "https://bucharestevents.ro/event/keep-comin-x-borgore/",
-      "order": 3
+      "order": 3,
+      "tags": [
+        "techno"
+      ]
     },
     {
       "id": "2026-12-11-odotte-10-ani-dj-sundae-bogman-romansoff",
@@ -111,7 +138,10 @@
       "price": "",
       "desc": "Odotte face 10 ani cu DJ Sundae din Franța. House și minimal până dimineață.",
       "link": "https://ra.co/events/2600834",
-      "order": 4
+      "order": 4,
+      "tags": [
+        "house"
+      ]
     },
     {
       "id": "2026-12-11-pw-x-fuel-gojnea76-isabella",
@@ -123,7 +153,10 @@
       "price": "",
       "desc": "Techno la Platforma Wolff, cu Gojnea76 și ISAbella.",
       "link": "https://zilesinopti.ro/evenimente/pw-x-fuel-gojnea76-isabella/",
-      "order": 5
+      "order": 5,
+      "tags": [
+        "techno"
+      ]
     },
     {
       "id": "2026-12-11-good-grooves-party",
@@ -135,7 +168,10 @@
       "price": "",
       "desc": "Petrecere cu groove, funk și hituri la B52, până la 5.",
       "link": "https://www.clubb52.ro/eveniment/good-grooves-party/",
-      "order": 6
+      "order": 6,
+      "tags": [
+        "retro"
+      ]
     },
     {
       "id": "2026-12-11-costel-biju-la-princess-club",
@@ -147,7 +183,11 @@
       "price": "70 lei",
       "desc": "Costel Biju live, pentru o seară de manele cu chef.",
       "link": "https://www.iabilet.ro/bilete-costel-biju-134829/",
-      "order": 7
+      "order": 7,
+      "tags": [
+        "manele",
+        "live"
+      ]
     },
     {
       "id": "2026-12-11-coma-electric",
@@ -159,7 +199,11 @@
       "price": "",
       "desc": "Concert COMA în varianta electric, bun de început de seară.",
       "link": "https://bucharestevents.ro/event/coma-electric/",
-      "order": 8
+      "order": 8,
+      "tags": [
+        "rock",
+        "live"
+      ]
     },
     {
       "id": "2026-12-12-adam-port-keinemusik-x-gaia",
@@ -171,7 +215,10 @@
       "price": "225 lei+",
       "desc": "Seara mare a weekendului: Adam Port cântă 360°, în mijlocul publicului, la aniversarea Gaia. No phone policy, se termină pe la 02:00. Fazele ieftine s-au epuizat.",
       "link": "https://www.livetickets.ro/bilete/adam-port-keinemusik-x-gaia",
-      "order": 1
+      "order": 1,
+      "tags": [
+        "house"
+      ]
     },
     {
       "id": "2026-12-12-interbelic-sambata-seara",
@@ -183,7 +230,10 @@
       "price": "",
       "desc": "Sâmbăta la Interbelic, cu dans până dimineață.",
       "link": "https://interbelic.ro/",
-      "order": 2
+      "order": 2,
+      "tags": [
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-12-la-grande-bellezza-disco-bar",
@@ -195,7 +245,11 @@
       "price": "",
       "desc": "Disco de sâmbătă la Grande Bellezza. Rezervarea ajută.",
       "link": "https://lagrandebellezza.love/",
-      "order": 3
+      "order": 3,
+      "tags": [
+        "retro",
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-12-pw-x-electro-circus-sbri-devesa-jokey",
@@ -207,7 +261,10 @@
       "price": "",
       "desc": "Electro Circus vine la Platforma Wolff cu Sbri, Devesa și Jokey!.",
       "link": "https://zilesinopti.ro/evenimente/pw-x-electro-circus-sbri-devesa-jokey/",
-      "order": 4
+      "order": 4,
+      "tags": [
+        "techno"
+      ]
     },
     {
       "id": "2026-12-12-dirty-disco-w-eugen-radescu-dj-always-tired-de",
@@ -219,7 +276,11 @@
       "price": "",
       "desc": "Dirty Disco cu Eugen Rădescu, plus dj always tired din Germania. Disco și house până dimineață.",
       "link": "https://zilesinopti.ro/evenimente/dirty-disco-w-eugen-radescu-6/",
-      "order": 5
+      "order": 5,
+      "tags": [
+        "house",
+        "retro"
+      ]
     },
     {
       "id": "2026-12-12-back-to-the-future-80-s-90-s-party",
@@ -231,7 +292,10 @@
       "price": "",
       "desc": "Hituri din anii '80 și '90 la B52, până la 5.",
       "link": "https://www.clubb52.ro/eveniment/back-to-the-future-80s-90s-party-24/",
-      "order": 6
+      "order": 6,
+      "tags": [
+        "retro"
+      ]
     },
     {
       "id": "2026-12-12-balkanique-worldwide-party-christmas-edition",
@@ -243,7 +307,10 @@
       "price": "",
       "desc": "Petrecere cu muzică balcanică, ediție de Crăciun. Biletele sunt aproape epuizate.",
       "link": "https://www.iabilet.ro/bilete-balkanique-worldwide-party-o-christmas-edition-135739/",
-      "order": 7
+      "order": 7,
+      "tags": [
+        "live"
+      ]
     },
     {
       "id": "2026-12-12-emo-reunion-3-years-anniversary",
@@ -255,7 +322,11 @@
       "price": "de la 85 lei",
       "desc": "Emo Reunion face 3 ani, cu Enigma Otiliei și Tourist-182 live.",
       "link": "https://www.iconcert.ro/event/emo-reunion-quantic-bucuresti-2026",
-      "order": 8
+      "order": 8,
+      "tags": [
+        "rock",
+        "live"
+      ]
     },
     {
       "id": "2026-12-12-raw-crackle-christmas-party-raw-afterparty",
@@ -267,7 +338,10 @@
       "price": "",
       "desc": "Petrecere de Crăciun cu afterparty la nJoy.",
       "link": "https://zilesinopti.ro/evenimente/raw-crackle-christmas-party-raw-afterparty/",
-      "order": 9
+      "order": 9,
+      "tags": [
+        "comercial"
+      ]
     },
     {
       "id": "2026-12-13-all-you-can-party-fiesta-espana",
@@ -279,7 +353,10 @@
       "price": "",
       "desc": "Petrecere cu temă spaniolă, începe devreme. Biletele sunt aproape epuizate.",
       "link": "https://www.iabilet.ro/bilete-all-you-can-party-fiesta-espana-135452/",
-      "order": 1
+      "order": 1,
+      "tags": [
+        "latino"
+      ]
     },
     {
       "id": "2026-12-13-michael-jackson-winter-party",
@@ -291,7 +368,10 @@
       "price": "",
       "desc": "Seară dedicată lui Michael Jackson, de duminică.",
       "link": "https://zilesinopti.ro/evenimente/michael-jackson-winter-party-at-njoy-club/",
-      "order": 2
+      "order": 2,
+      "tags": [
+        "retro"
+      ]
     },
     {
       "id": "2026-12-13-amphi3yo-3-ani-de-amphitrio",
@@ -303,7 +383,11 @@
       "price": "",
       "desc": "Amphitrio își serbează 3 ani cu concert la Expirat. Ușile se deschid la 20:00.",
       "link": "https://zilesinopti.ro/evenimente/amphi3yo-3-years-of-amphitrio-2/",
-      "order": 3
+      "order": 3,
+      "tags": [
+        "rock",
+        "live"
+      ]
     },
     {
       "id": "2026-12-13-costel-biju-orchestra-live",
@@ -315,7 +399,11 @@
       "price": "",
       "desc": "Costel Biju cântă live la Berăria H. Rezervați masă.",
       "link": "https://berariah.ro/",
-      "order": 4
+      "order": 4,
+      "tags": [
+        "manele",
+        "live"
+      ]
     }
   ]
 }
