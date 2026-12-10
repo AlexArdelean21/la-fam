@@ -51,6 +51,11 @@ button{cursor:pointer}
 .selfie{width:170px;height:170px;margin:0 auto 18px;border-radius:50%;border:4px dashed #f3c9d2;display:grid;place-items:center;overflow:hidden;background:#6e0b23;cursor:pointer;position:relative}
 .selfie img{width:100%;height:100%;object-fit:cover}
 .selfie span{font-weight:800;padding:0 18px}
+.avgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 18px}
+.avgrid button{padding:0;border:3px solid transparent;border-radius:50%;background:none;aspect-ratio:1;overflow:hidden;cursor:pointer;transition:transform .15s}
+.avgrid button:hover{transform:scale(1.06)}
+.avgrid button[aria-pressed=true]{border-color:#c6ff3d;transform:scale(1.08)}
+.avgrid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:rgb(255 255 255/.1);border-radius:999px;padding:4px;margin:0 0 14px}
 .seg button{min-height:42px;border:0;border-radius:999px;background:none;color:#f3c9d2;font-weight:800}
 .seg button[aria-selected=true]{background:#fff8f2;color:#2a0a12}
@@ -224,9 +229,32 @@ header h1{font-size:clamp(34px,8vw,50px);margin:0}
   <form class="box" id="onbF">
     <img class="hero" src="party.jpg" alt="Gașca">
     <h1 id="onbT">Cine ești?</h1>
-    <p>Fă-ți un selfie și pune-ți numele. Ambele sunt obligatorii.</p>
+    <p>Fă-ți un selfie sau alege un personaj, apoi pune-ți numele.</p>
     <label class="selfie" id="selfieBox" for="photo"><span>Apasă ca să faci un selfie</span></label>
     <input id="photo" type="file" accept="image/*" capture="user" class="hide">
+    <div class="or">sau alege un personaj</div>
+    <div class="avgrid" id="avGrid">
+      <button type="button" data-av="av/01.webp" aria-label="Avatar 1"><img src="av/01.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/02.webp" aria-label="Avatar 2"><img src="av/02.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/03.webp" aria-label="Avatar 3"><img src="av/03.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/04.webp" aria-label="Avatar 4"><img src="av/04.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/05.webp" aria-label="Avatar 5"><img src="av/05.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/06.webp" aria-label="Avatar 6"><img src="av/06.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/07.webp" aria-label="Avatar 7"><img src="av/07.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/08.webp" aria-label="Avatar 8"><img src="av/08.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/09.webp" aria-label="Avatar 9"><img src="av/09.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/10.webp" aria-label="Avatar 10"><img src="av/10.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/11.webp" aria-label="Avatar 11"><img src="av/11.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/12.webp" aria-label="Avatar 12"><img src="av/12.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/13.webp" aria-label="Avatar 13"><img src="av/13.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/14.webp" aria-label="Avatar 14"><img src="av/14.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/15.webp" aria-label="Avatar 15"><img src="av/15.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/16.webp" aria-label="Avatar 16"><img src="av/16.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/17.webp" aria-label="Avatar 17"><img src="av/17.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/18.webp" aria-label="Avatar 18"><img src="av/18.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/19.webp" aria-label="Avatar 19"><img src="av/19.webp" alt="" loading="lazy" width="64" height="64"></button>
+      <button type="button" data-av="av/20.webp" aria-label="Avatar 20"><img src="av/20.webp" alt="" loading="lazy" width="64" height="64"></button>
+    </div>
     <input class="field" id="nm" maxlength="24" placeholder="Numele tău" aria-label="Numele tău">
     <button class="btn full" id="onbBtn" type="submit" disabled>Gata, intru</button>
     <div class="err" id="onbErr" role="alert"></div>

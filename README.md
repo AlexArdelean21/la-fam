@@ -1,6 +1,6 @@
 # Bine baaaa
 
-Aplicația de weekend a găștii: parolă, selfie + nume, activități pe zile, like-uri, „Merg și eu”, comentarii.
+Aplicația de weekend a găștii: parolă, selfie sau avatar + nume, activități pe zile, like-uri, „Merg și eu”, comentarii.
 
 - `index.html` – pagina și stilul
 - `app.js` – logica (Firebase: conturi, date live)
@@ -51,3 +51,7 @@ La crearea sau editarea unui grup (Admin → Grupuri) există bifa „Evenimente
 - Adminul poate ieși dintr-un grup (`users/{uid}.hidden`): nu mai apare acolo, dar îl vede în Admin → Grupuri și poate intra „doar să se uite” sau înapoi în grup.
 - `users/{uid}.label` = utilizatorul sau Google-ul fiecăruia, ca adminul să-i deosebească.
 - `manifest.webmanifest` + `icon-*.png`: aplicația se poate pune pe ecranul telefonului.
+
+
+## Avatare
+`av/01.webp` … `av/20.webp` (320×320). În loc de selfie, profilul poate avea `photo: "av/07.webp"`; `okImg` acceptă doar căi de forma `av/NN.webp`. Pentru avatare noi: adaugi fișierul și încă un buton în `#avGrid` din `index.html`.

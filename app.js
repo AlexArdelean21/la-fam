@@ -64,7 +64,7 @@ function show(id){for(const s of ['gate','join','onb','msg','app'])$('#'+s).clas
 function msg(t,p){$('#msgT').textContent=t;$('#msgP').textContent=p||'';show('msg')}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
 const prof=id=>S.profiles[id]||{name:'Cineva'};
-const okImg=p=>typeof p==='string'&&p.startsWith('data:image/');
+const okImg=p=>typeof p==='string'&&(p.startsWith('data:image/')||/^av\/\d{2}\.webp$/.test(p));
 function av(id){const p=prof(id);const n=esc(p.name||'?');
   return okImg(p.photo)?`<img class="av" src="${esc(p.photo)}" alt="${n}" title="${n}">`:`<span class="av" title="${n}">${esc((p.name||'?').charAt(0).toUpperCase())}</span>`}
 function fail(e){console.error(e);toast(e&&e.code==='permission-denied'?'Nu ai voie să faci asta.':'N-a mers, mai încearcă o dată.')}
@@ -236,7 +236,9 @@ function openOnboarding(target,prefill){
 }
 function paintSelfie(){const b=$('#selfieBox');
   b.innerHTML=photoData?'':'<span>Apasă ca să faci un selfie</span>';
-  if(photoData){const i=new Image();i.src=photoData;i.alt='Selfie';b.appendChild(i)}}
+  if(photoData){const i=new Image();i.src=photoData;i.alt='Poza ta';b.appendChild(i)}
+  for(const x of document.querySelectorAll('#avGrid [data-av]'))x.setAttribute('aria-pressed',String(x.dataset.av===photoData))}
+$('#avGrid').addEventListener('click',e=>{const x=e.target.closest('[data-av]');if(!x)return;photoData=x.dataset.av;paintSelfie();checkOnb()});
 function checkOnb(){$('#onbBtn').disabled=!(photoData&&$('#nm').value.trim().length>=2)}
 $('#nm').addEventListener('input',checkOnb);
 $('#photo').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
