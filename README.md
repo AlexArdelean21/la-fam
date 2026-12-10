@@ -54,4 +54,4 @@ La crearea sau editarea unui grup (Admin → Grupuri) există bifa „Evenimente
 
 
 ## Avatare
-`av/01.webp` … `av/20.webp` (320×320). În loc de selfie, profilul poate avea `photo: "av/07.webp"`; `okImg` acceptă doar căi de forma `av/NN.webp`. Pentru avatare noi: adaugi fișierul și încă un buton în `#avGrid` din `index.html`.
+`av/01.webp` … `av/32.webp` (320×320). În loc de selfie, profilul poate avea `photo: "av/07.webp"`; `okImg` acceptă doar căi de forma `av/NN.webp`. Pentru avatare noi: adaugi fișierul și încă un buton în `#avGrid` din `index.html`.
