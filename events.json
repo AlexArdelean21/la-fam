@@ -1,409 +1,433 @@
 {
-  "updatedAt": "2026-12-09T10:37:15+02:00",
+  "updatedAt": "2026-12-14T08:01:37Z",
   "weekend": {
-    "from": "2026-12-10",
-    "to": "2026-12-13"
+    "from": "2026-12-17",
+    "to": "2026-12-20"
   },
   "events": [
     {
-      "id": "2026-12-10-interbelic-joi-seara",
-      "date": "2026-12-10",
-      "time": "21:00",
+      "id": "2026-12-17-interbelic-joi-seara",
+      "date": "2026-12-17",
+      "time": "19:00",
       "title": "Interbelic – joi seara",
-      "place": "Interbelic, Calea Victoriei 17",
+      "place": "Interbelic, Centrul Vechi",
       "city": "București",
       "price": "",
-      "desc": "Joia la Interbelic, cocktailuri și muzică până târziu. Programul exact apare pe Instagram-ul lor.",
+      "desc": "Seară obișnuită de joi, muzică comercială și vibe relaxat.",
       "link": "https://interbelic.ro/",
-      "order": 1,
       "tags": [
         "comercial"
-      ]
+      ],
+      "order": 1
     },
     {
-      "id": "2026-12-10-apollo111-petrecerea-de-joi",
-      "date": "2026-12-10",
+      "id": "2026-12-17-apollo111-petrecerea-de-joi",
+      "date": "2026-12-17",
       "time": "22:00",
       "title": "Apollo111 – petrecerea de joi",
       "place": "Apollo111, Palatul Universul (Ion Brezoianu 23-25)",
       "city": "București",
       "price": "",
-      "desc": "Joia la Apollo, cu prețuri mai mici decât în weekend. Biletul se ia la intrare.",
+      "desc": "Party clasic de joi la subsolul Palatului Universul, până la 5 dimineața. Bilete la intrare.",
       "link": "https://apollo111.ro/parties/",
-      "order": 2,
       "tags": [
         "comercial"
-      ]
+      ],
+      "order": 2
     },
     {
-      "id": "2026-12-10-popcorn-party-hituri-20052015",
-      "date": "2026-12-10",
-      "time": "22:00",
-      "title": "POPCORN Party – hituri 2005–2015",
-      "place": "Story Club, Strada Șelari 14",
+      "id": "2026-12-17-dora-gaitanovici-arcanum-bazar-christmas-edition",
+      "date": "2026-12-17",
+      "time": "20:00",
+      "title": "Dora Gaitanovici – Arcanum Bazar Christmas Edition",
+      "place": "Expirat Halele Carol",
       "city": "București",
-      "price": "de la 30 lei",
-      "desc": "Noapte de hituri din 2005–2015 în Centrul Vechi, până la 5 dimineața.",
-      "link": "https://oazis.app/en/event/popcorn-hits-2005-2015",
-      "order": 3,
+      "price": "de la 80 lei",
+      "desc": "Concert de Crăciun; dacă aduci o jucărie primești reducere la merch.",
+      "link": "https://www.iabilet.ro/site/event/135075",
+      "tags": [
+        "live"
+      ],
+      "order": 3
+    },
+    {
+      "id": "2026-12-17-f-r-zah-r-n-umbra-lui-mo-geril",
+      "date": "2026-12-17",
+      "time": "20:00",
+      "title": "Fără Zahăr – În umbra lui Moș Gerilă",
+      "place": "Quantic",
+      "city": "București",
+      "price": "de la 100 lei",
+      "desc": "Concertul de Crăciun Fără Zahăr, cu toate piesele cu haz.",
+      "link": "https://www.iconcert.ro/event/concert-fara-zahar-quantic-bucuresti-decembrie-2026",
+      "tags": [
+        "live",
+        "rock"
+      ],
+      "order": 4
+    },
+    {
+      "id": "2026-12-17-akcent-concert-aniversar",
+      "date": "2026-12-17",
+      "time": "20:00",
+      "title": "Akcent – concert aniversar",
+      "place": "Sala Luceafărul",
+      "city": "București",
+      "price": "de la 104 lei",
+      "desc": "Hiturile Akcent live, concert mutat de la Sala Palatului.",
+      "link": "https://www.iconcert.ro/event/concert-akcent-sala-luceafarul-bucuresti-2026",
+      "tags": [
+        "live",
+        "comercial"
+      ],
+      "order": 5
+    },
+    {
+      "id": "2026-12-17-om-la-lun-end-of-2026",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "title": "om la lună – End of 2026",
+      "place": "Control Club, Str. Constantin Mille 4",
+      "city": "București",
+      "price": "",
+      "desc": "Concert de final de an cu om la lună, indie-rock românesc.",
+      "link": "https://zilesinopti.ro/evenimente/om-la-luna/",
+      "tags": [
+        "live",
+        "rock"
+      ],
+      "order": 6
+    },
+    {
+      "id": "2026-12-18-la-grande-bellezza-disco-bar",
+      "date": "2026-12-18",
+      "time": "21:00",
+      "title": "La Grande Bellezza Disco Bar",
+      "place": "La Grande Bellezza, Calea Victoriei 147",
+      "city": "București",
+      "price": "",
+      "desc": "Seară obișnuită de vineri: disco, throwback și hituri până târziu.",
+      "link": "https://lagrandebellezza.love/",
+      "tags": [
+        "retro",
+        "comercial"
+      ],
+      "order": 1
+    },
+    {
+      "id": "2026-12-18-caramelo-baila-reggaeton",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "title": "CARAMELO – baila reggaeton",
+      "place": "Interbelic, Centrul Vechi",
+      "city": "București",
+      "price": "40 lei",
+      "desc": "Noapte de reggaeton la Interbelic, 21+, bilete limitate.",
+      "link": "https://www.livetickets.ro/bilete/caramelo-baila-reggaeton-45",
+      "tags": [
+        "latino",
+        "ieftin"
+      ],
+      "order": 2
+    },
+    {
+      "id": "2026-12-18-dj-nobu-jp-mayss-jo",
+      "date": "2026-12-18",
+      "time": "23:00",
+      "title": "DJ Nobu [JP] & Mayss [JO]",
+      "place": "Control Club, Str. Constantin Mille 4",
+      "city": "București",
+      "price": "",
+      "desc": "Legenda techno japoneză DJ Nobu, alături de Mayss.",
+      "link": "https://ra.co/events/2577813",
+      "tags": [
+        "techno"
+      ],
+      "order": 3
+    },
+    {
+      "id": "2026-12-18-loop-breaker-5-extrawelt-audiomatica-calin-ove",
+      "date": "2026-12-18",
+      "time": "22:00",
+      "title": "Loop Breaker 5: Extrawelt, Audiomatica, Calin, OvE",
+      "place": "Forge Bucharest",
+      "city": "București",
+      "price": "50–80 lei",
+      "desc": "Extrawelt vin la Forge pentru o noapte de techno melodic.",
+      "link": "https://www.livetickets.ro/bilete/extrawelt-audiomatica-calin-ove-loop-breaker-5-forge-bucharest",
+      "tags": [
+        "techno"
+      ],
+      "order": 4
+    },
+    {
+      "id": "2026-12-18-pw-x-red-dot-enrica-falqui-gnmr-bog-didier",
+      "date": "2026-12-18",
+      "time": "22:00",
+      "title": "PW x Red Dot: Enrica Falqui, GNMR, Bog & Didier",
+      "place": "Platforma Wolff",
+      "city": "București",
+      "price": "50 lei",
+      "desc": "House și minimal la Platforma Wolff, cu Enrica Falqui.",
+      "link": "https://www.livetickets.ro/bilete/pw-x-red-dot-enrica-falqui-gnmr-bog-didier-at-platforma-wolff",
+      "tags": [
+        "house",
+        "ieftin"
+      ],
+      "order": 5
+    },
+    {
+      "id": "2026-12-18-bdlp-la-princess-club",
+      "date": "2026-12-18",
+      "time": "22:00",
+      "title": "BDLP la Princess Club",
+      "place": "Princess Club",
+      "city": "București",
+      "price": "60–100 lei",
+      "desc": "BDLP live la Princess, seară de manele.",
+      "link": "https://www.livetickets.ro/bilete/bdlp-x-princess-club-bucuresti-x-vineri-18-decembrie",
+      "tags": [
+        "manele",
+        "live"
+      ],
+      "order": 6
+    },
+    {
+      "id": "2026-12-18-bad-santa",
+      "date": "2026-12-18",
+      "time": "23:00",
+      "title": "Bad Santa",
+      "place": "#altfel Unirii",
+      "city": "București",
+      "price": "20 lei",
+      "desc": "Party de Crăciun ieftin, cu hituri pe care le știe toată lumea.",
+      "link": "https://www.livetickets.ro/bilete/bad-santa",
+      "tags": [
+        "comercial",
+        "ieftin"
+      ],
+      "order": 7
+    },
+    {
+      "id": "2026-12-18-e-an-na-f-r-hotare",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "title": "E-an-na – Fără Hotare",
+      "place": "Quantic",
+      "city": "București",
+      "price": "",
+      "desc": "Concert E-an-na, folk-metal cu instrumente tradiționale.",
+      "link": "https://www.iconcert.ro/event/concert-e-an-na-quantic-bucuresti-2026",
+      "tags": [
+        "live",
+        "rock"
+      ],
+      "order": 8
+    },
+    {
+      "id": "2026-12-19-diurnique-christmas-at-the-museum",
+      "date": "2026-12-19",
+      "time": "15:15",
+      "title": "Diurnique – Christmas at the Museum",
+      "place": "MARe – Muzeul de Artă Recentă, Bd. Primăverii 15",
+      "city": "București",
+      "price": "44 lei",
+      "desc": "Party house de Crăciun în muzeu și curte, de după-amiază până seara. Dress code: ceva care strălucește.",
+      "link": "https://www.livetickets.ro/bilete/diurnique-christmas-edition",
+      "tags": [
+        "house",
+        "ieftin"
+      ],
+      "order": 1
+    },
+    {
+      "id": "2026-12-19-la-grande-bellezza-disco-bar",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "title": "La Grande Bellezza Disco Bar",
+      "place": "La Grande Bellezza, Calea Victoriei 147",
+      "city": "București",
+      "price": "",
+      "desc": "Sâmbătă seara la Grande Beleta: disco, throwback și dans până târziu.",
+      "link": "https://lagrandebellezza.love/",
+      "tags": [
+        "retro",
+        "comercial"
+      ],
+      "order": 2
+    },
+    {
+      "id": "2026-12-19-love-you-bye",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "title": "LOVE YOU BYE",
+      "place": "Interbelic, Centrul Vechi",
+      "city": "București",
+      "price": "gratis până la 23:00, apoi 40 lei",
+      "desc": "Party-ul comercial de weekend la Interbelic, 21+. Intrare gratuită cu bilet de pe site până la 23:00.",
+      "link": "https://www.livetickets.ro/bilete/love-you-bye-20",
+      "tags": [
+        "comercial",
+        "ieftin"
+      ],
+      "order": 3
+    },
+    {
+      "id": "2026-12-19-gh-a-rpia-r-mihnea-rog",
+      "date": "2026-12-19",
+      "time": "23:00",
+      "title": "GH: [a:rpia:r] & Mihnea Rog",
+      "place": "Club Guesthouse, Splaiul Unirii 160",
+      "city": "București",
+      "price": "80–150 lei",
+      "desc": "Rhadoo, Petre Inspirescu și Raresh ([a:rpia:r]) până duminică la prânz.",
+      "link": "https://www.livetickets.ro/bilete/gh-1912-arpiar-mihnea-rog",
+      "tags": [
+        "house"
+      ],
+      "order": 4
+    },
+    {
+      "id": "2026-12-19-ctrl-x-queer-night-60-sweet-16",
+      "date": "2026-12-19",
+      "time": "23:00",
+      "title": "ctrl x Queer Night #60 – Sweet 16",
+      "place": "Control Club, Str. Constantin Mille 4",
+      "city": "București",
+      "price": "",
+      "desc": "Ediția 60 Queer Night, cu Jaymie Silk și DJ P€gga$u$.",
+      "link": "https://ra.co/events/2595566",
+      "tags": [
+        "house"
+      ],
+      "order": 5
+    },
+    {
+      "id": "2026-12-19-pulov-r-x-cincin-x-ichigo",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "title": "Pulovăr x CINCIN x Ichigo",
+      "place": "Platforma Wolff, Str. Dr. Constantin Istrati 1",
+      "city": "București",
+      "price": "donație min. 40 lei",
+      "desc": "Party caritabil cu mai mulți DJ, banii de la intrare merg la caritate.",
+      "link": "https://zilesinopti.ro/evenimente/pulovar-x-cincin-x-ichigo-for-the-selfless-selfish/",
+      "tags": [
+        "house",
+        "ieftin"
+      ],
+      "order": 6
+    },
+    {
+      "id": "2026-12-19-can-t-touch-this-80-s-90-s-party-by-jiji",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "title": "Can't Touch This – 80's & 90's Party by Jiji",
+      "place": "B52 The Club",
+      "city": "București",
+      "price": "30 lei",
+      "desc": "Hituri din anii '80 și '90 toată noaptea.",
+      "link": "https://zilesinopti.ro/evenimente/cant-touch-this-80s-90s-party-by-jiji-at-b52-the-club-2/",
+      "tags": [
+        "retro",
+        "ieftin"
+      ],
+      "order": 7
+    },
+    {
+      "id": "2026-12-19-2000s-baby-popcorn-party",
+      "date": "2026-12-19",
+      "time": "23:00",
+      "title": "2000s BABY – POPCORN PARTY",
+      "place": "#altfel Unirii",
+      "city": "București",
+      "price": "20 lei",
+      "desc": "Numai hituri din anii 2000, intrare ieftină.",
+      "link": "https://www.livetickets.ro/bilete/2000s-baby-popcorn-party",
       "tags": [
         "retro",
         "comercial",
         "ieftin"
-      ]
+      ],
+      "order": 8
     },
     {
-      "id": "2026-12-10-ctrl-x-aim-wall-invite-low-freq",
-      "date": "2026-12-10",
+      "id": "2026-12-19-adrian-norocel-la-princess-club",
+      "date": "2026-12-19",
       "time": "22:00",
-      "title": "ctrl x aim+wall invite: Low Freq",
-      "place": "Control Club, Str. Constantin Mille 4",
-      "city": "București",
-      "price": "",
-      "desc": "Seară electronică la Control, bună pentru cine vrea ceva mai underground joi.",
-      "link": "https://www.onevent.ro/evenimente/ctrl-x-aimwall-invite-low-freq/",
-      "order": 4,
-      "tags": [
-        "techno"
-      ]
-    },
-    {
-      "id": "2026-12-10-long-live-el-dictador-17-ani",
-      "date": "2026-12-10",
-      "time": "22:00",
-      "title": "Long Live El Dictador – 17 ani",
-      "place": "El Dictador, Strada Lipscani 43",
-      "city": "București",
-      "price": "",
-      "desc": "Barul din Lipscani își serbează 17 ani cu petrecere mare.",
-      "link": "https://www.onevent.ro/orase/bucuresti/music-party/",
-      "order": 5,
-      "tags": [
-        "comercial"
-      ]
-    },
-    {
-      "id": "2026-12-11-interbelic-vineri-seara",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "title": "Interbelic – vineri seara",
-      "place": "Interbelic, Calea Victoriei 17",
-      "city": "București",
-      "price": "",
-      "desc": "Vinerea la Interbelic: întâi cocktailuri, apoi dans până dimineață.",
-      "link": "https://interbelic.ro/",
-      "order": 1,
-      "tags": [
-        "comercial"
-      ]
-    },
-    {
-      "id": "2026-12-11-la-grande-bellezza-disco-bar",
-      "date": "2026-12-11",
-      "time": "22:00",
-      "title": "La Grande Bellezza Disco Bar",
-      "place": "La Grande Bellezza, Calea Victoriei",
-      "city": "București",
-      "price": "",
-      "desc": "Seară obișnuită de disco la Grande Bellezza. Rezervați masă din timp.",
-      "link": "https://lagrandebellezza.love/",
-      "order": 2,
-      "tags": [
-        "retro",
-        "comercial"
-      ]
-    },
-    {
-      "id": "2026-12-11-keep-comin-x-borgore",
-      "date": "2026-12-11",
-      "time": "22:00",
-      "title": "Keep Comin' x BORGORE",
-      "place": "Club Guesthouse, Splaiul Unirii 160",
-      "city": "București",
-      "price": "de la 52 lei",
-      "desc": "Borgore vine la Guesthouse, dubstep și bass greu toată noaptea.",
-      "link": "https://bucharestevents.ro/event/keep-comin-x-borgore/",
-      "order": 3,
-      "tags": [
-        "techno"
-      ]
-    },
-    {
-      "id": "2026-12-11-odotte-10-ani-dj-sundae-bogman-romansoff",
-      "date": "2026-12-11",
-      "time": "22:00",
-      "title": "Odotte 10 ani: DJ Sundae, Bogman & Romansoff",
-      "place": "Control Club, Str. Constantin Mille 4",
-      "city": "București",
-      "price": "",
-      "desc": "Odotte face 10 ani cu DJ Sundae din Franța. House și minimal până dimineață.",
-      "link": "https://ra.co/events/2600834",
-      "order": 4,
-      "tags": [
-        "house"
-      ]
-    },
-    {
-      "id": "2026-12-11-pw-x-fuel-gojnea76-isabella",
-      "date": "2026-12-11",
-      "time": "22:00",
-      "title": "PW x FUEL: Gojnea76, ISAbella",
-      "place": "Platforma Wolff",
-      "city": "București",
-      "price": "",
-      "desc": "Techno la Platforma Wolff, cu Gojnea76 și ISAbella.",
-      "link": "https://zilesinopti.ro/evenimente/pw-x-fuel-gojnea76-isabella/",
-      "order": 5,
-      "tags": [
-        "techno"
-      ]
-    },
-    {
-      "id": "2026-12-11-good-grooves-party",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "title": "Good Grooves Party",
-      "place": "Club B52, Strada 11 Iunie 50",
-      "city": "București",
-      "price": "",
-      "desc": "Petrecere cu groove, funk și hituri la B52, până la 5.",
-      "link": "https://www.clubb52.ro/eveniment/good-grooves-party/",
-      "order": 6,
-      "tags": [
-        "retro"
-      ]
-    },
-    {
-      "id": "2026-12-11-costel-biju-la-princess-club",
-      "date": "2026-12-11",
-      "time": "22:00",
-      "title": "Costel Biju la Princess Club",
+      "title": "Adrian Norocel la Princess Club",
       "place": "Princess Club",
       "city": "București",
-      "price": "70 lei",
-      "desc": "Costel Biju live, pentru o seară de manele cu chef.",
-      "link": "https://www.iabilet.ro/bilete-costel-biju-134829/",
-      "order": 7,
+      "price": "50–80 lei",
+      "desc": "Adrian Norocel live, seară de manele la Princess.",
+      "link": "https://www.livetickets.ro/bilete/adrian-norocel-x-princess-club-bucuresti-x-sambata-19-decembrie",
       "tags": [
         "manele",
         "live"
-      ]
+      ],
+      "order": 9
     },
     {
-      "id": "2026-12-11-coma-electric",
-      "date": "2026-12-11",
-      "time": "21:30",
-      "title": "COMA Electric",
-      "place": "Expirat Halele Carol",
-      "city": "București",
-      "price": "",
-      "desc": "Concert COMA în varianta electric, bun de început de seară.",
-      "link": "https://bucharestevents.ro/event/coma-electric/",
-      "order": 8,
-      "tags": [
-        "rock",
-        "live"
-      ]
-    },
-    {
-      "id": "2026-12-12-adam-port-keinemusik-x-gaia",
-      "date": "2026-12-12",
-      "time": "20:00",
-      "title": "Adam Port (Keinemusik) x GAIA",
-      "place": "Romexpo – Hala B1",
-      "city": "București",
-      "price": "225 lei+",
-      "desc": "Seara mare a weekendului: Adam Port cântă 360°, în mijlocul publicului, la aniversarea Gaia. No phone policy, se termină pe la 02:00. Fazele ieftine s-au epuizat.",
-      "link": "https://www.livetickets.ro/bilete/adam-port-keinemusik-x-gaia",
-      "order": 1,
-      "tags": [
-        "house"
-      ]
-    },
-    {
-      "id": "2026-12-12-interbelic-sambata-seara",
-      "date": "2026-12-12",
-      "time": "21:00",
-      "title": "Interbelic – sâmbătă seara",
-      "place": "Interbelic, Calea Victoriei 17",
-      "city": "București",
-      "price": "",
-      "desc": "Sâmbăta la Interbelic, cu dans până dimineață.",
-      "link": "https://interbelic.ro/",
-      "order": 2,
-      "tags": [
-        "comercial"
-      ]
-    },
-    {
-      "id": "2026-12-12-la-grande-bellezza-disco-bar",
-      "date": "2026-12-12",
-      "time": "22:00",
-      "title": "La Grande Bellezza Disco Bar",
-      "place": "La Grande Bellezza, Calea Victoriei",
-      "city": "București",
-      "price": "",
-      "desc": "Disco de sâmbătă la Grande Bellezza. Rezervarea ajută.",
-      "link": "https://lagrandebellezza.love/",
-      "order": 3,
-      "tags": [
-        "retro",
-        "comercial"
-      ]
-    },
-    {
-      "id": "2026-12-12-pw-x-electro-circus-sbri-devesa-jokey",
-      "date": "2026-12-12",
-      "time": "22:00",
-      "title": "PW x Electro Circus: Sbri, Devesa, Jokey!",
-      "place": "Platforma Wolff",
-      "city": "București",
-      "price": "",
-      "desc": "Electro Circus vine la Platforma Wolff cu Sbri, Devesa și Jokey!.",
-      "link": "https://zilesinopti.ro/evenimente/pw-x-electro-circus-sbri-devesa-jokey/",
-      "order": 4,
-      "tags": [
-        "techno"
-      ]
-    },
-    {
-      "id": "2026-12-12-dirty-disco-w-eugen-radescu-dj-always-tired-de",
-      "date": "2026-12-12",
-      "time": "23:00",
-      "title": "Dirty Disco w/ Eugen Rădescu + dj always tired [DE]",
-      "place": "Control Club, Str. Constantin Mille 4",
-      "city": "București",
-      "price": "",
-      "desc": "Dirty Disco cu Eugen Rădescu, plus dj always tired din Germania. Disco și house până dimineață.",
-      "link": "https://zilesinopti.ro/evenimente/dirty-disco-w-eugen-radescu-6/",
-      "order": 5,
-      "tags": [
-        "house",
-        "retro"
-      ]
-    },
-    {
-      "id": "2026-12-12-back-to-the-future-80-s-90-s-party",
-      "date": "2026-12-12",
-      "time": "22:00",
-      "title": "Back To The Future – 80's & 90's Party",
-      "place": "Club B52, Strada 11 Iunie 50",
-      "city": "București",
-      "price": "",
-      "desc": "Hituri din anii '80 și '90 la B52, până la 5.",
-      "link": "https://www.clubb52.ro/eveniment/back-to-the-future-80s-90s-party-24/",
-      "order": 6,
-      "tags": [
-        "retro"
-      ]
-    },
-    {
-      "id": "2026-12-12-balkanique-worldwide-party-christmas-edition",
-      "date": "2026-12-12",
-      "time": "22:00",
-      "title": "Balkanique Worldwide Party – Christmas Edition",
-      "place": "Heavy Yard",
-      "city": "București",
-      "price": "",
-      "desc": "Petrecere cu muzică balcanică, ediție de Crăciun. Biletele sunt aproape epuizate.",
-      "link": "https://www.iabilet.ro/bilete-balkanique-worldwide-party-o-christmas-edition-135739/",
-      "order": 7,
-      "tags": [
-        "live"
-      ]
-    },
-    {
-      "id": "2026-12-12-emo-reunion-3-years-anniversary",
-      "date": "2026-12-12",
+      "id": "2026-12-19-trooper",
+      "date": "2026-12-19",
       "time": "19:00",
-      "title": "Emo Reunion – 3 Years Anniversary",
-      "place": "Quantic, Șoseaua Grozăvești 82",
+      "title": "Trooper",
+      "place": "Quantic",
       "city": "București",
-      "price": "de la 85 lei",
-      "desc": "Emo Reunion face 3 ani, cu Enigma Otiliei și Tourist-182 live.",
-      "link": "https://www.iconcert.ro/event/emo-reunion-quantic-bucuresti-2026",
-      "order": 8,
+      "price": "de la 90 lei",
+      "desc": "Concert de heavy metal cu Trooper.",
+      "link": "https://www.iconcert.ro/event/concert-trooper-quantic-bucuresti-2026",
       "tags": [
-        "rock",
+        "live",
+        "rock"
+      ],
+      "order": 10
+    },
+    {
+      "id": "2026-12-20-florin-salam-i-orchestra",
+      "date": "2026-12-20",
+      "time": "19:00",
+      "title": "Florin Salam și orchestra",
+      "place": "Berăria H, Șos. Kiseleff 32",
+      "city": "București",
+      "price": "de la 99 lei",
+      "desc": "Florin Salam live cu orchestra, cu mese. Show-ul începe la 21:30.",
+      "link": "https://www.onevent.ro/evenimente/florin-salam-si-orchestra-in-concert-bucuresti-beraria-h-4/",
+      "tags": [
+        "manele",
         "live"
-      ]
+      ],
+      "order": 1
     },
     {
-      "id": "2026-12-12-raw-crackle-christmas-party-raw-afterparty",
-      "date": "2026-12-12",
-      "time": "20:00",
-      "title": "Raw Crackle Christmas Party + Raw Afterparty",
-      "place": "nJoy Garden & Club",
-      "city": "București",
-      "price": "",
-      "desc": "Petrecere de Crăciun cu afterparty la nJoy.",
-      "link": "https://zilesinopti.ro/evenimente/raw-crackle-christmas-party-raw-afterparty/",
-      "order": 9,
-      "tags": [
-        "comercial"
-      ]
-    },
-    {
-      "id": "2026-12-13-all-you-can-party-fiesta-espana",
-      "date": "2026-12-13",
+      "id": "2026-12-20-all-you-can-party-bouzoukia-party",
+      "date": "2026-12-20",
       "time": "17:00",
-      "title": "All you can Party: Fiesta España",
-      "place": "naive",
+      "title": "All you can Party: Bouzoukia Party",
+      "place": "naive, I.C. Brătianu 36",
       "city": "București",
-      "price": "",
-      "desc": "Petrecere cu temă spaniolă, începe devreme. Biletele sunt aproape epuizate.",
-      "link": "https://www.iabilet.ro/bilete-all-you-can-party-fiesta-espana-135452/",
-      "order": 1,
+      "price": "180 lei",
+      "desc": "Petrecere grecească cu vin, cocktailuri și meze nelimitate.",
+      "link": "https://www.iabilet.ro/bilete-all-you-can-party-bouzoukia-party-135453/",
       "tags": [
-        "latino"
-      ]
+        "comercial"
+      ],
+      "order": 2
     },
     {
-      "id": "2026-12-13-michael-jackson-winter-party",
-      "date": "2026-12-13",
-      "time": "18:00",
-      "title": "Michael Jackson – Winter Party",
-      "place": "nJoy Garden & Club",
+      "id": "2026-12-20-be-their-santa-christmas-charity-party",
+      "date": "2026-12-20",
+      "time": "22:00",
+      "title": "Be Their Santa – Christmas Charity Party",
+      "place": "Fratelli Studio 2, Str. Glodeni 1",
       "city": "București",
       "price": "",
-      "desc": "Seară dedicată lui Michael Jackson, de duminică.",
-      "link": "https://zilesinopti.ro/evenimente/michael-jackson-winter-party-at-njoy-club/",
-      "order": 2,
+      "desc": "Party de Crăciun caritabil, banii merg către copii din familii nevoiașe.",
+      "link": "https://www.iabilet.ro/bilete-be-their-santa-christmas-charity-party-136069/",
       "tags": [
-        "retro"
-      ]
-    },
-    {
-      "id": "2026-12-13-amphi3yo-3-ani-de-amphitrio",
-      "date": "2026-12-13",
-      "time": "20:00",
-      "title": "AMPHI3YO – 3 ani de Amphitrio",
-      "place": "Expirat Halele Carol",
-      "city": "București",
-      "price": "",
-      "desc": "Amphitrio își serbează 3 ani cu concert la Expirat. Ușile se deschid la 20:00.",
-      "link": "https://zilesinopti.ro/evenimente/amphi3yo-3-years-of-amphitrio-2/",
-      "order": 3,
-      "tags": [
-        "rock",
-        "live"
-      ]
-    },
-    {
-      "id": "2026-12-13-costel-biju-orchestra-live",
-      "date": "2026-12-13",
-      "time": "19:00",
-      "title": "Costel Biju & Orchestra – live",
-      "place": "Berăria H",
-      "city": "București",
-      "price": "",
-      "desc": "Costel Biju cântă live la Berăria H. Rezervați masă.",
-      "link": "https://berariah.ro/",
-      "order": 4,
-      "tags": [
-        "manele",
-        "live"
-      ]
+        "comercial"
+      ],
+      "order": 3
     }
   ]
 }
