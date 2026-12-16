@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T08:01:37Z",
+  "updatedAt": "2026-12-16T07:56:35Z",
   "weekend": {
     "from": "2026-12-17",
     "to": "2026-12-20"
@@ -42,8 +42,8 @@
       "title": "Dora Gaitanovici – Arcanum Bazar Christmas Edition",
       "place": "Expirat Halele Carol",
       "city": "București",
-      "price": "de la 80 lei",
-      "desc": "Concert de Crăciun; dacă aduci o jucărie primești reducere la merch.",
+      "price": "70–100 lei",
+      "desc": "Concert de Crăciun; dacă aduci o jucărie primești reducere la merch. Atenție: pe iabilet apare sold out, verifică înainte.",
       "link": "https://www.iabilet.ro/site/event/135075",
       "tags": [
         "live"
@@ -81,22 +81,6 @@
         "comercial"
       ],
       "order": 5
-    },
-    {
-      "id": "2026-12-17-om-la-lun-end-of-2026",
-      "date": "2026-12-17",
-      "time": "19:00",
-      "title": "om la lună – End of 2026",
-      "place": "Control Club, Str. Constantin Mille 4",
-      "city": "București",
-      "price": "",
-      "desc": "Concert de final de an cu om la lună, indie-rock românesc.",
-      "link": "https://zilesinopti.ro/evenimente/om-la-luna/",
-      "tags": [
-        "live",
-        "rock"
-      ],
-      "order": 6
     },
     {
       "id": "2026-12-18-la-grande-bellezza-disco-bar",
@@ -225,6 +209,22 @@
       "order": 8
     },
     {
+      "id": "2026-12-18-pikapp-red-studio",
+      "date": "2026-12-18",
+      "time": "22:00",
+      "title": "pikapp at RED Studio",
+      "place": "RED Studio, Str. Progresului 25",
+      "city": "București",
+      "price": "30–50 lei",
+      "desc": "Tech house și minimal toată noaptea, cu Constratti b2b Matt, Los Bastoneros și alții. Ține până dimineața.",
+      "link": "https://www.livetickets.ro/bilete/pikapp-x-red-studio",
+      "tags": [
+        "house",
+        "ieftin"
+      ],
+      "order": 9
+    },
+    {
       "id": "2026-12-19-diurnique-christmas-at-the-museum",
       "date": "2026-12-19",
       "time": "15:15",
@@ -259,7 +259,7 @@
     {
       "id": "2026-12-19-love-you-bye",
       "date": "2026-12-19",
-      "time": "21:00",
+      "time": "20:00",
       "title": "LOVE YOU BYE",
       "place": "Interbelic, Centrul Vechi",
       "city": "București",
@@ -279,7 +279,7 @@
       "title": "GH: [a:rpia:r] & Mihnea Rog",
       "place": "Club Guesthouse, Splaiul Unirii 160",
       "city": "București",
-      "price": "80–150 lei",
+      "price": "120 lei",
       "desc": "Rhadoo, Petre Inspirescu și Raresh ([a:rpia:r]) până duminică la prânz.",
       "link": "https://www.livetickets.ro/bilete/gh-1912-arpiar-mihnea-rog",
       "tags": [
@@ -386,7 +386,7 @@
     {
       "id": "2026-12-20-florin-salam-i-orchestra",
       "date": "2026-12-20",
-      "time": "19:00",
+      "time": "20:00",
       "title": "Florin Salam și orchestra",
       "place": "Berăria H, Șos. Kiseleff 32",
       "city": "București",
