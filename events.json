@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T08:08:20Z",
+  "updatedAt": "2026-12-23T08:19:58Z",
   "weekend": {
     "from": "2026-12-24",
     "to": "2026-12-27"
@@ -21,19 +21,35 @@
       "order": 1
     },
     {
+      "id": "2026-12-24-dirty-disco-eugen-radescu-supermono",
+      "date": "2026-12-24",
+      "time": "22:00",
+      "title": "Dirty Disco w/ Eugen Rădescu & Supermono",
+      "place": "Control Club, Str. Constantin Mille 4",
+      "price": "30 lei",
+      "desc": "Ediție de Ajun, după masa în familie: disco și guilty pleasures în Berlin Room, dark disco și house în Front Room.",
+      "link": "https://www.control-club.ro/events/2412-dirty-disco-w-eugen-radescu-br-supermono-fr",
+      "tags": [
+        "house",
+        "retro",
+        "ieftin"
+      ],
+      "order": 2
+    },
+    {
       "id": "2026-12-24-hellaoke-christmas-special",
       "date": "2026-12-24",
       "time": "20:00",
       "title": "HELLAOKE – Christmas Special",
-      "place": "Private Hell Club",
+      "place": "Private Hell Club, Str. Soarelui 5",
       "city": "București",
       "price": "",
       "desc": "Karaoke de Ajun, cântat colinde și hituri cu toată gașca.",
       "link": "https://www.onevent.ro/evenimente/hellaoke-christmas-special/",
       "tags": [
-        "comercial"
+        "rock"
       ],
-      "order": 2
+      "order": 3
     },
     {
       "id": "2026-12-24-andreea-petricean-band-bubl-elvis-sinatra-christma",
@@ -48,7 +64,7 @@
       "tags": [
         "live"
       ],
-      "order": 3
+      "order": 4
     },
     {
       "id": "2026-12-24-x-mas-session-cristi-de-la-buzau-local-artists",
@@ -64,7 +80,7 @@
         "manele",
         "live"
       ],
-      "order": 4
+      "order": 5
     },
     {
       "id": "2026-12-25-la-grande-bellezza-disco-bar",
@@ -116,6 +132,21 @@
       "order": 3
     },
     {
+      "id": "2026-12-25-xmas-party-craciunul-altfel",
+      "date": "2026-12-25",
+      "time": "23:00",
+      "title": "Xmas Party – Crăciunul #altfel",
+      "place": "#altfel Unirii, Bd. Unirii 30",
+      "price": "20 lei",
+      "desc": "Petrecere de Crăciun cu hiturile pe care le știe toată lumea. Intrare ieftină, în centru.",
+      "link": "https://www.iabilet.ro/bilete-xmas-party-craciunul-altfel-roQiz8of-150249/",
+      "tags": [
+        "comercial",
+        "ieftin"
+      ],
+      "order": 4
+    },
+    {
       "id": "2026-12-25-florin-salam-x-craciun",
       "date": "2026-12-25",
       "time": "22:00",
@@ -129,7 +160,39 @@
         "manele",
         "live"
       ],
-      "order": 4
+      "order": 5
+    },
+    {
+      "id": "2026-12-25-dan-ciotoi-generic-de-craciun",
+      "date": "2026-12-25",
+      "time": "22:00",
+      "title": "Dan Ciotoi & Generic – De Crăciun",
+      "place": "Berăria H, Șos. Kiseleff 32",
+      "price": "49–119 lei",
+      "desc": "Cele mai cunoscute piese Generic, live, de Crăciun. Acces de la 19:00, concertul la 22:00.",
+      "link": "https://www.yellowtickets.ro/bilete/concert-dan-ciotoi-generic-craciun-261225",
+      "tags": [
+        "live",
+        "retro",
+        "ieftin"
+      ],
+      "order": 6
+    },
+    {
+      "id": "2026-12-25-elena-gheorghe-targul-de-craciun",
+      "date": "2026-12-25",
+      "time": "21:00",
+      "title": "Elena Gheorghe – concert gratuit la Târgul de Crăciun",
+      "place": "Piața Constituției",
+      "price": "gratis",
+      "desc": "Concert gratuit în târg, bun de început de seară înainte de club.",
+      "link": "https://click.ro/actualitate/national/targul-de-craciun-bucuresti-2026-programul-2581250.html",
+      "tags": [
+        "live",
+        "comercial",
+        "ieftin"
+      ],
+      "order": 7
     },
     {
       "id": "2026-12-26-la-grande-bellezza-disco-bar",
@@ -148,6 +211,36 @@
       "order": 1
     },
     {
+      "id": "2026-12-26-faust-all-night-long",
+      "date": "2026-12-26",
+      "time": "23:00",
+      "title": "FAUST – All Night Long",
+      "place": "Nether Club",
+      "city": "București",
+      "price": "",
+      "desc": "Faust la pupitru toată noaptea, pentru cine vrea techno după sărbători.",
+      "link": "https://www.technoairlines.com/event/faust-all-night-long-nether-club-2026-12-26",
+      "tags": [
+        "techno"
+      ],
+      "order": 2
+    },
+    {
+      "id": "2026-12-26-artemis-cease-moss-farai-denada",
+      "date": "2026-12-26",
+      "time": "22:00",
+      "title": "ARTÉMIS [NL], CEASE, Moss Farai & DeNada",
+      "place": "Control Club, Str. Constantin Mille 4",
+      "price": "30 lei",
+      "desc": "DJ olandeză în Control, cu electronic, disco și bass pe două camere.",
+      "link": "https://eventbook.ro/music/bilete-artemis-nl-cease-moss-farai-denada?hall=club-control",
+      "tags": [
+        "house",
+        "ieftin"
+      ],
+      "order": 3
+    },
+    {
       "id": "2026-12-26-pw-x-mad-signal-dumitrescu-mihnea-rog-dj-keet",
       "date": "2026-12-26",
       "time": "22:00",
@@ -161,22 +254,7 @@
         "house",
         "ieftin"
       ],
-      "order": 2
-    },
-    {
-      "id": "2026-12-26-faust-all-night-long",
-      "date": "2026-12-26",
-      "time": "23:00",
-      "title": "FAUST – All Night Long",
-      "place": "Nether Club",
-      "city": "București",
-      "price": "",
-      "desc": "Faust la pupitru toată noaptea, pentru cine vrea techno după sărbători.",
-      "link": "https://www.technoairlines.com/event/faust-all-night-long-nether-club-2026-12-26",
-      "tags": [
-        "techno"
-      ],
-      "order": 3
+      "order": 4
     },
     {
       "id": "2026-12-26-reggaeton-xmas-party-bad-santa-edition",
@@ -192,7 +270,7 @@
         "latino",
         "ieftin"
       ],
-      "order": 4
+      "order": 5
     },
     {
       "id": "2026-12-26-bairam-ca-n-anii-90-official-x-mas-party",
@@ -208,7 +286,7 @@
         "retro",
         "ieftin"
       ],
-      "order": 5
+      "order": 6
     },
     {
       "id": "2026-12-26-funking-with-the-90s",
@@ -224,7 +302,7 @@
         "retro",
         "ieftin"
       ],
-      "order": 6
+      "order": 7
     },
     {
       "id": "2026-12-26-project-x-christmas-party",
@@ -240,7 +318,7 @@
         "comercial",
         "ieftin"
       ],
-      "order": 7
+      "order": 8
     },
     {
       "id": "2026-12-26-tzanca-uraganu-la-princess-club",
@@ -251,12 +329,12 @@
       "city": "București",
       "price": "80 lei",
       "desc": "Tzanca urcă pe scenă după miezul nopții, party până la 5.",
-      "link": "https://www.iabilet.ro/bilete-tzanca-uraganu-134828/",
+      "link": "https://www.livetickets.ro/bilete/tzanca-uraganu-x-princess-club-bucuresti-x-sambata-26-decembrie",
       "tags": [
         "manele",
         "live"
       ],
-      "order": 8
+      "order": 9
     },
     {
       "id": "2026-12-26-domination-pantera-tribute",
@@ -265,14 +343,14 @@
       "title": "Domination – Pantera Tribute",
       "place": "Quantic, Șos. Grozăvești 82",
       "city": "București",
-      "price": "",
+      "price": "de la 65 lei",
       "desc": "Tribut Pantera, pentru o seară de metal.",
       "link": "https://bilete.quantic.pub/bilete-domination-pantera-tribute-band-134231/",
       "tags": [
         "rock",
         "live"
       ],
-      "order": 9
+      "order": 10
     },
     {
       "id": "2026-12-27-popcorn-club",
@@ -294,11 +372,11 @@
     {
       "id": "2026-12-27-omul-cu-sobolani-incununarea-distopiei",
       "date": "2026-12-27",
-      "time": "19:00",
+      "time": "20:30",
       "title": "Omul cu Șobolani – Încununarea DISTOPIEI",
       "place": "Expirat Halele Carol",
       "city": "București",
-      "price": "60–80 lei",
+      "price": "70 lei",
       "desc": "Ultima oprire din turneul albumului DISTOPIA.",
       "link": "https://www.iabilet.ro/site/event/134126",
       "tags": [
@@ -308,19 +386,49 @@
       "order": 2
     },
     {
+      "id": "2026-12-27-revelionul-spp-control",
+      "date": "2026-12-27",
+      "time": "20:00",
+      "title": "Revelionul SPP – live",
+      "place": "Control Club, Str. Constantin Mille 4",
+      "price": "",
+      "desc": "Concertul de final de an al celor de la SPP, în Berlin Room din Control.",
+      "link": "https://www.entertix.ro/evenimente/42731/revelionul-spp-27-decembrie-2026-club-control-bucuresti.html",
+      "tags": [
+        "rock",
+        "live"
+      ],
+      "order": 3
+    },
+    {
       "id": "2026-12-27-nightlosers-antrenament-pentru-revelion",
       "date": "2026-12-27",
       "time": "21:00",
       "title": "Nightlosers – Antrenament pentru Revelion",
       "place": "Quantic, Șos. Grozăvești 82",
       "city": "București",
-      "price": "",
+      "price": "85 lei",
       "desc": "Blues live, ca încălzire pentru Revelion.",
       "link": "https://bilete.quantic.pub/bilete-nightlosers-antrenament-pentru-revelion-134075/",
       "tags": [
         "live"
       ],
-      "order": 3
+      "order": 4
+    },
+    {
+      "id": "2026-12-27-horia-brenciu-targul-de-craciun",
+      "date": "2026-12-27",
+      "time": "21:00",
+      "title": "Horia Brenciu & HB Orchestra – concert gratuit",
+      "place": "Târgul de Crăciun, Piața Constituției",
+      "price": "gratis",
+      "desc": "Ultima seară a târgului, cu Brenciu și orchestra. Intrare liberă.",
+      "link": "https://click.ro/actualitate/national/targul-de-craciun-bucuresti-2026-programul-2581250.html",
+      "tags": [
+        "live",
+        "ieftin"
+      ],
+      "order": 5
     }
   ]
 }
