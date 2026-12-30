@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:14:18Z",
+  "updatedAt": "2026-12-30T08:12:39Z",
   "weekend": {
     "from": "2026-12-31",
     "to": "2027-01-03"
@@ -83,22 +83,6 @@
       "order": 5
     },
     {
-      "id": "2026-12-31-mamacita-form-space",
-      "date": "2026-12-31",
-      "time": "22:00",
-      "title": "Mamacita – New Years Fiesta 2027",
-      "place": "Form Space, Str. Gării Cotroceni",
-      "city": "București",
-      "price": "de la 80 lei",
-      "desc": "Revelion pe reggaeton și latino într-unul dintre cele mai mari cluburi din oraș.",
-      "link": "https://www.livetickets.ro/evenimente/petrecere",
-      "tags": [
-        "latino",
-        "ieftin"
-      ],
-      "order": 6
-    },
-    {
       "id": "2026-12-31-ctrl-nye-2027",
       "date": "2026-12-31",
       "time": "20:30",
@@ -113,34 +97,49 @@
         "retro",
         "rock"
       ],
-      "order": 7
+      "order": 6
     },
     {
       "id": "2026-12-31-pw-flipside-nye",
       "date": "2026-12-31",
       "time": "22:00",
-      "title": "PW x Flipside NYE 2027",
+      "title": "PW x Flipside NYE 2027 – Hamish & Toby, Barbu, Twodoor, oddist",
       "place": "Platforma Wolff, Str. Dr. Constantin Istrati 1",
       "city": "București",
-      "price": "120 lei",
-      "desc": "Revelion pe house și techno la Wolff, până dimineața.",
-      "link": "https://www.livetickets.ro/evenimente/petrecere",
+      "price": "120 lei (140 la intrare)",
+      "desc": "Revelion pe house și techno la Wolff, 22:00 până dimineața.",
+      "link": "https://www.livetickets.ro/bilete/pw-x-flipside-nye-2027-hamish-toby-barbu-twodoor-oddist-at-platforma-wolff",
       "tags": [
         "house",
         "techno"
       ],
+      "order": 7
+    },
+    {
+      "id": "2026-12-31-gh-nye-beyond-reality",
+      "date": "2026-12-31",
+      "time": "22:00",
+      "title": "GH NYE 2027 :: Beyond Reality",
+      "place": "Club Guesthouse, Splaiul Unirii 160",
+      "price": "de la 249 lei",
+      "desc": "Peste 30 de ore de techno non-stop, de Revelion până pe 2 ianuarie.",
+      "link": "https://www.livetickets.ro/bilete/gh-nye-2027-beyond-reality",
+      "tags": [
+        "techno"
+      ],
+      "city": "București",
       "order": 8
     },
     {
       "id": "2026-12-31-nether-berlin-techno",
       "date": "2026-12-31",
-      "time": "23:00",
+      "time": "22:00",
       "title": "NYE: Berlin Techno",
-      "place": "Nether Club",
+      "place": "Nether, Calea Victoriei 48-50",
       "city": "București",
       "price": "de la 149 lei",
       "desc": "Revelion pe techno întunecat, în stil berlinez.",
-      "link": "https://www.livetickets.ro/evenimente/petrecere",
+      "link": "https://www.livetickets.ro/bilete/nye-berlin-techno",
       "tags": [
         "techno"
       ],
@@ -169,13 +168,12 @@
       "title": "EUPHORIA – Retro New Year's Eve Party",
       "place": "Bunny Lounge, Str. Gabroveni 16",
       "city": "București",
-      "price": "50 lei",
+      "price": "de la 70 lei",
       "desc": "Hituri din anii '90–2010 amestecate cu reggaeton, dancehall și house, în Centrul Vechi.",
-      "link": "https://www.livetickets.ro/evenimente/petrecere",
+      "link": "https://www.livetickets.ro/bilete/euphoria-retro-new-years-eve-party",
       "tags": [
         "retro",
-        "latino",
-        "ieftin"
+        "latino"
       ],
       "order": 11
     },
@@ -186,11 +184,12 @@
       "title": "Monovelion – Angels vs Demons",
       "place": "Club Mono, Bd. Nicolae Bălcescu 3-5",
       "city": "București",
-      "price": "100 lei",
+      "price": "150 lei (250 la intrare)",
       "desc": "Revelion cu dress code alb, negru și roșu și DJ cu muzică variată, 22:00–06:00.",
-      "link": "https://www.livetickets.ro/evenimente/petrecere",
+      "link": "https://www.livetickets.ro/bilete/monovelion-31-decembrie-2200-club-mono-bucuresti",
       "tags": [
-        "comercial"
+        "comercial",
+        "retro"
       ],
       "order": 12
     },
@@ -250,12 +249,28 @@
       "city": "București",
       "price": "100 lei",
       "desc": "Afterul de 1 ianuarie: începe la 8 dimineața, pentru cine nu vrea să se oprească după Revelion.",
-      "link": "https://zilesinopti.ro/evenimente/pw-x-trails-nyd-afterparty-junki-inoue-bodin-mianda-paul-popa-teodor-ghita-more/",
+      "link": "https://www.livetickets.ro/bilete/pw-x-trails-nyd-afterparty-junki-inoue-bodin-ip-man-koler-mianda-obre-paul-popa-syntelman-teodor-ghita-at-platforma-wolff",
       "tags": [
         "house",
         "techno"
       ],
       "order": 2
+    },
+    {
+      "id": "2027-01-01-control-corvin-guy-from-downstairs",
+      "date": "2027-01-01",
+      "time": "22:00",
+      "title": "Corvin & Guy From Downstairs",
+      "place": "Control Club, Str. Constantin Mille 4",
+      "city": "București",
+      "price": "30 lei",
+      "desc": "Seară de electronică la Control, în prima zi din an.",
+      "link": "https://www.onevent.ro/evenimente/corvin-guy-from-downstairs/",
+      "tags": [
+        "house",
+        "ieftin"
+      ],
+      "order": 3
     },
     {
       "id": "2027-01-01-afro-society-bunny",
@@ -266,27 +281,28 @@
       "city": "București",
       "price": "50 lei",
       "desc": "After de Revelion pe afrobeats, dancehall și ritmuri latino, în Centrul Vechi.",
-      "link": "https://www.livetickets.ro/evenimente/petrecere",
+      "link": "https://www.livetickets.ro/bilete/afro-society-nye-after-party-bunny",
       "tags": [
         "latino",
         "ieftin"
       ],
-      "order": 3
+      "order": 4
     },
     {
-      "id": "2027-01-01-control-corvin-guy-from-downstairs",
+      "id": "2027-01-01-revelion-la-casetofon-lee-coffee",
       "date": "2027-01-01",
-      "time": "22:00",
-      "title": "Corvin & Guy From Downstairs",
-      "place": "Control Club, Str. Constantin Mille 4",
-      "city": "București",
-      "price": "",
-      "desc": "Seară de electronică la Control, în prima zi din an.",
-      "link": "https://www.onevent.ro/evenimente/corvin-guy-from-downstairs/",
+      "time": "18:00",
+      "title": "Revelion la Casetofon – partea a doua",
+      "place": "Lee Coffee, Str. Culmea Veche 2",
+      "price": "106 lei",
+      "desc": "Petrecere retro cu Sorin Necunoscutu și taraful, Paulina, Ligia Keșișian și Marian. Bilete limitate.",
+      "link": "https://m.iabilet.ro/bilete-revelion-la-casetofon-fata-a-fata-b-134853/",
       "tags": [
-        "house"
+        "retro",
+        "live"
       ],
-      "order": 4
+      "city": "București",
+      "order": 5
     },
     {
       "id": "2027-01-01-reconnect-naive",
@@ -299,9 +315,9 @@
       "desc": "Petrecere de 1 ianuarie la naive, în centru.",
       "link": "https://www.onevent.ro/evenimente/reconnect-naive-2/",
       "tags": [
-        "house"
+        "comercial"
       ],
-      "order": 5
+      "order": 6
     },
     {
       "id": "2027-01-01-iconic-garden-winter-brunch",
@@ -312,12 +328,12 @@
       "city": "București",
       "price": "49 lei",
       "desc": "Brunch cu DJ pe 1 ianuarie, pentru cine se trezește totuși la prânz.",
-      "link": "https://www.livetickets.ro/evenimente/petrecere",
+      "link": "https://www.livetickets.ro/bilete/winter-brunch-x-january-1st-with-vladimir-iconic-garden",
       "tags": [
         "house",
         "ieftin"
       ],
-      "order": 6
+      "order": 7
     },
     {
       "id": "2027-01-02-la-grande-bellezza",
@@ -336,6 +352,22 @@
       "order": 1
     },
     {
+      "id": "2027-01-02-interbelic-love-you-bye",
+      "date": "2027-01-02",
+      "time": "",
+      "title": "Love You Bye @ Interbelic",
+      "place": "Interbelic Victoria",
+      "price": "intrare liberă",
+      "desc": "Prima sâmbătă din an la Interbelic, cu intrare liberă.",
+      "link": "https://www.livetickets.ro/bilete/love-you-bye-22",
+      "tags": [
+        "comercial",
+        "ieftin"
+      ],
+      "city": "București",
+      "order": 2
+    },
+    {
       "id": "2027-01-02-pw-khidja-all-night-long",
       "date": "2027-01-02",
       "time": "22:00",
@@ -344,13 +376,13 @@
       "city": "București",
       "price": "50 lei",
       "desc": "Khidja cântă toată noaptea, cu un set lung de house și electronică.",
-      "link": "https://www.onevent.ro/evenimente/pw-new-year-special-khidja-all-night-long/",
+      "link": "https://www.livetickets.ro/bilete/pw-new-year-special-khidja-all-night-long-at-platforma-wolff",
       "tags": [
         "house",
         "techno",
         "ieftin"
       ],
-      "order": 2
+      "order": 3
     },
     {
       "id": "2027-01-02-b52-daca-doriti-sa-redansati",
@@ -366,7 +398,7 @@
         "retro",
         "ieftin"
       ],
-      "order": 3
+      "order": 4
     },
     {
       "id": "2027-01-02-golden-sundays-welcome-2027",
@@ -376,12 +408,28 @@
       "place": "Amethyst Rooftop, Union Plaza Hotel (Bd. Unirii 47C)",
       "city": "București",
       "price": "",
-      "desc": "Petrecere pe rooftop cu priveliște peste Unirii.",
+      "desc": "Seară de bachata și salsa pe rooftop, cu priveliște peste Unirii, 21:00–02:00.",
       "link": "https://www.onevent.ro/evenimente/golden-sundays-welcome-2027-edition-2-january-2026/",
       "tags": [
-        "comercial"
+        "latino"
       ],
-      "order": 4
+      "order": 5
+    },
+    {
+      "id": "2027-01-02-story-marea-mahmureala",
+      "date": "2027-01-02",
+      "time": "",
+      "title": "Marea Mahmureala",
+      "place": "Story The Club, Str. Șelari 14",
+      "price": "de la 0 lei",
+      "desc": "Petrecere de după Revelion în Centrul Vechi, cu bilete de la 0 lei.",
+      "link": "https://www.livetickets.ro/bilete/marea-mahmureala-story-the-club",
+      "tags": [
+        "comercial",
+        "ieftin"
+      ],
+      "city": "București",
+      "order": 6
     },
     {
       "id": "2027-01-02-fantasy-land-naive",
@@ -394,40 +442,55 @@
       "desc": "Petrecere tematică de sâmbătă seara la naive.",
       "link": "https://www.onevent.ro/evenimente/fantasy-land-naive/",
       "tags": [
-        "house"
+        "comercial"
       ],
-      "order": 5
+      "order": 7
     },
     {
       "id": "2027-01-02-diana-matei-taraful-cleante",
       "date": "2027-01-02",
-      "time": "21:00",
+      "time": "20:00",
       "title": "Diana Matei & Taraful Cleante",
       "place": "Berăria H, Șos. Kiseleff 32",
       "city": "București",
-      "price": "",
+      "price": "59–129 lei",
       "desc": "Concert cu taraf și muzică de petrecere la Berăria H.",
-      "link": "https://www.onevent.ro/evenimente/diana-matei-taraful-cleante-in-concert-la-beraria-h/",
+      "link": "https://berariah.ro/ev/concert-diana-matei-taraful-cleante-270102",
       "tags": [
         "live"
       ],
-      "order": 6
+      "order": 8
     },
     {
       "id": "2027-01-03-luis-gabriel-beraria-h",
       "date": "2027-01-03",
-      "time": "20:00",
+      "time": "19:00",
       "title": "Luis Gabriel & Orchestra Diamantelor – LIVE",
       "place": "Berăria H, Șos. Kiseleff 32",
       "city": "București",
-      "price": "",
+      "price": "de la 79 lei",
       "desc": "Manele live cu Luis Gabriel, ca să închei weekendul de Anul Nou.",
-      "link": "https://www.onevent.ro/evenimente/luis-gabriel-orchestra-diamantelor-live-beraria-h-3/",
+      "link": "https://berariah.ro/ev/concert-luis-gabriel-live-270103",
       "tags": [
         "manele",
         "live"
       ],
       "order": 1
+    },
+    {
+      "id": "2027-01-03-concert-regal-ateneu",
+      "date": "2027-01-03",
+      "time": "19:00",
+      "title": "Concertul Regal de Anul Nou",
+      "place": "Ateneul Român",
+      "price": "de la 495 lei",
+      "desc": "Adela Zaharia și Ioan Hotea cu Camerata Regală, dirijor David Crescenzi. Cocktail de la 18:00, ținută black tie.",
+      "link": "https://www.iconcert.ro/event/concert-david-crescenzi-adela-zaharia-ioan-hotea-ateneul-roman-bucuresti-2027",
+      "tags": [
+        "live"
+      ],
+      "city": "București",
+      "order": 2
     }
   ]
 }
